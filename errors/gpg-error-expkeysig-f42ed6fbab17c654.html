@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GPG error: packages.ros.org EXPKEYSIG F42ED6FBAB17C654: what to do · NodeToRobot</title>
+<meta name="description" content="The key that proves that packages come from the ROS team has expired on this computer, or it was never added. How to find the reason in ROS 2 and what helps, step by step.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.supabase.co https://api.github.com https://raw.githubusercontent.com https://media.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#ffc21a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NodeToRobot">
+<meta property="og:title" content="GPG error: packages.ros.org EXPKEYSIG F42ED6FBAB17C654: what to do">
+<meta property="og:description" content="The key that proves that packages come from the ROS team has expired on this computer, or it was never added. How to find the reason in ROS 2 and what helps, step by step.">
+<meta property="og:image" content="https://nodetorobot.github.io/og.jpg">
+<meta property="og:url" content="https://nodetorobot.github.io/errors/gpg-error-expkeysig-f42ed6fbab17c654">
+<link rel="canonical" href="https://nodetorobot.github.io/errors/gpg-error-expkeysig-f42ed6fbab17c654">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-g4eQTu7d.css">
+<link rel="preload" href="/fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/m-plus-1-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"GPG error: packages.ros.org EXPKEYSIG F42ED6FBAB17C654: what to do","author":{"@type":"Person","@id":"https://nodetorobot.github.io/about#who","name":"Sai Sumedh P","jobTitle":"Robotics and automation engineering student","url":"https://github.com/sai-sumedh-p","sameAs":["https://github.com/sai-sumedh-p","https://www.linkedin.com/in/sai-sumedh-pedarla/","https://sai-sumedh-p.github.io/portfolio_website/"]},"publisher":{"@type":"Person","@id":"https://nodetorobot.github.io/about#who","name":"Sai Sumedh P","jobTitle":"Robotics and automation engineering student","url":"https://github.com/sai-sumedh-p","sameAs":["https://github.com/sai-sumedh-p","https://www.linkedin.com/in/sai-sumedh-pedarla/","https://sai-sumedh-p.github.io/portfolio_website/"]},"description":"The key that proves that packages come from the ROS team has expired on this computer, or it was never added. How to find the reason in ROS 2 and what helps, step by step.","url":"https://nodetorobot.github.io/errors/gpg-error-expkeysig-f42ed6fbab17c654","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","@id":"https://nodetorobot.github.io/#site","name":"NodeToRobot","url":"https://nodetorobot.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NodeToRobot","item":"https://nodetorobot.github.io/"},{"@type":"ListItem","position":2,"name":"Error messages","item":"https://nodetorobot.github.io/errors"},{"@type":"ListItem","position":3,"name":"Linux, apt, Git, ssh and Windows","item":"https://nodetorobot.github.io/errors/linux"},{"@type":"ListItem","position":4,"name":"GPG error: packages.ros.org EXPKEYSIG F42ED6FBAB17C654: what to do","item":"https://nodetorobot.github.io/errors/gpg-error-expkeysig-f42ed6fbab17c654"}]}]}</script>
+<meta content="Sai Sumedh P" name="author"><link rel="modulepreload" href="/js/parts/chunk-P7V66I2T.js">
+<link rel="modulepreload" href="/js/parts/chunk-JJ42V7RL.js">
+<link rel="modulepreload" href="/js/parts/chunk-Q5ZNC7H5.js">
+<link rel="modulepreload" href="/js/parts/chunk-RPPVM5CG.js">
+<link rel="modulepreload" href="/js/parts/chunk-OLQBP5W6.js">
+<link rel="modulepreload" href="/js/parts/chunk-6O4BTS4K.js">
+<link rel="modulepreload" href="/js/parts/chunk-SLUIXWCC.js">
+<link rel="modulepreload" href="/js/parts/chunk-2SA5ZUSS.js">
+<link rel="modulepreload" href="/js/parts/chunk-PEB6ZA2G.js">
+<link rel="modulepreload" href="/js/parts/chunk-BODCYOTN.js">
+<link rel="modulepreload" href="/js/parts/chunk-I4U4BNMZ.js">
+<link rel="modulepreload" href="/js/parts/chunk-OR64YBTE.js">
+<link rel="modulepreload" href="/js/parts/chunk-PFR67E7G.js">
+</head>
+<body data-plain="" class="at-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <a class="logo" href="/" aria-label="NodeToRobot, home"><svg viewBox="0 0 40 34" width="36" height="31" aria-hidden="true"><path d="M8 26L17 17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" /><circle cx="7" cy="27" r="5.4" fill="currentColor" /><path d="M26.5 6.5V2.6" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><rect x="14.5" y="6.5" width="24" height="18" rx="6.5" fill="currentColor" /><circle cx="22" cy="15.5" r="2.7" class="logo-hole" /><circle cx="31" cy="15.5" r="2.7" class="logo-hole" /></svg><span>NodeToRobot</span></a>
+  <nav aria-label="Main"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a></nav>
+  <div class="top-end"><button class="top-find" id="find-btn" type="button" aria-label="Search the site" title="Search (press /)"></button> <button class="top-acc" type="button" data-account="" hidden>Sign in</button> <a class="chip" href="/progress" id="top-progress" hidden></a> <a class="btn small" href="/start" id="top-cta">Start here</a> <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button></div>
+</header>
+<div id="menu" hidden><nav aria-label="Menu"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a> <a href="/progress">Your progress</a> <button type="button" data-account="" hidden>Sign in</button> <a href="/lab-exam">Lab exam</a> <a href="/about">About this site</a></nav></div>
+<main id="main" tabindex="-1">
+
+<div id="view"><div class="page"><div class="wrap learn"><div class="err-page"><p class="con-where"><a href="/errors">All error messages</a> / <a href="/errors/linux">Linux, apt, Git, ssh and Windows</a></p><h1 class="err-h"><code>GPG error: http://packages.ros.org/ros2/ubuntu ... EXPKEYSIG F42ED6FBAB17C654</code></h1><p class="lede">The key that proves that packages come from the ROS team has expired on this computer, or it was never added. So Ubuntu refuses them.</p><p class="err-help"><strong>This helps most often:</strong></p><div class="code"><pre><code>sudo rm /etc/apt/sources.list.d/<i class="t-k">ros2</i>.list</code></pre></div><p>Then do the step "Enable required repositories" of the install guide once more. It now installs the package ros2-apt-source, which keeps the key fresh.</p><h2>Step by step</h2><ol class="err-steps"><li><div class="prose"><p>The old key of the ROS packages ended in June 2025. A small package now brings the key and the address, and keeps both up to date.</p></div></li><li><div class="prose"><p>Take the old entries away first.</p></div><div class="code"><pre><code>sudo rm /etc/apt/sources.list.d/<i class="t-k">ros2</i>.list /usr/share/keyrings/ros-archive-keyring.gpg</code></pre></div></li><li><div class="prose"><p>Install the new package.</p></div><div class="code"><pre><code><i class="t-k">export</i> V=$(curl <span class="nb">-s</span> https://api.github.com/repos/ros-infrastructure/ros-apt-<i class="t-k">source</i>/releases/latest | grep <span class="nb">-F</span> tag_name | cut <span class="nb">-d</span><i class="t-s">'"'</i> <span class="nb">-f4</span>)
+curl <span class="nb">-L</span> <span class="nb">-o</span> /tmp/<i class="t-k">ros2</i><span class="nb">-apt-</span><i class="t-k">source</i>.deb <i class="t-s">"https://github.com/ros-infrastructure/ros-apt-source/releases/download/$V/ros2-apt-source_$V.$(. /etc/os-release &amp;&amp; echo $VERSION_CODENAME)_all.deb"</i>
+sudo apt install /tmp/<i class="t-k">ros2</i><span class="nb">-apt-</span><i class="t-k">source</i>.deb</code></pre></div></li><li><div class="prose"><p>Then get the list again.</p></div><div class="code"><pre><code>sudo apt update</code></pre></div></li></ol><h2>What is behind it</h2><p><a href="/learn/install">Install ROS 2 on Ubuntu, step by step</a>.</p><h2>The same problem in other words</h2><ul class="err-also"><li><code>The following signatures were invalid: EXPKEYSIG F42ED6FBAB17C654 Open Robotics</code></li><li><code>The repository 'http://packages.ros.org/ros2/ubuntu' is not signed</code></li></ul><section class="learn-end"><h2>Read on</h2><ul class="learn-list"><li><a href="/learn/install">Install ROS 2 on Ubuntu, explained simply</a></li><li><a href="/errors/unable-to-locate-package-ros"><code>E: Unable to locate package ros-lyrical-nav2</code></a></li></ul></section></div></div></div></div>
+</main>
+<footer class="foot" id="foot"><div class="wrap"><p><strong>NodeToRobot</strong> Node to robot: from your first node to a working robot. Built by <a href="/about#who">Sai Sumedh P</a>.</p><nav aria-label="Footer"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a> <a href="/progress">Your progress</a> <a href="/lab-exam">Lab exam</a> <a href="/teachers">For teachers</a> <a data-source="" hidden rel="noopener">Source code</a> <a href="/about">About this site</a> <a href="/film">The film</a> <a href="https://www.youtube.com/@NodeToRobot" rel="noopener">YouTube</a> <a href="https://www.linkedin.com/company/nodetorobot" rel="noopener">LinkedIn</a> <a href="/privacy">Privacy</a> <a href="/about" data-feedback="">Report a problem</a></nav><p class="foot-read"><b>To read</b><a href="/guides/ros2-roadmap">ROS 2 roadmap</a> <a href="/guides/ros2-without-ubuntu">ROS 2 without Ubuntu</a> <a href="/programs">Example programs</a> <a href="/errors">Error messages</a> <a href="/guides/cmd-vel-robot-does-not-move">The robot does not move</a> <a href="/guides/humble-jazzy-or-lyrical">Humble, Jazzy or Lyrical?</a> <a href="/guides/ros2-interview-questions">Interview questions</a> <a href="/guides/ros2-course-plan">Course plan</a></p><p class="fine">ROS is a trademark of Open Source Robotics Foundation, Inc. NodeToRobot is independent and is not endorsed by it. The terminal runs a simulation of ROS&#160;2 written for the browser. Free to use, not free to copy: <a href="/about#copy">what you may do with it</a>.</p></div></footer>
+<noscript><p style="padding:24px">NodeToRobot needs JavaScript for its terminal and simulator. The <a href="/learn">written explanations</a> work without it.</p></noscript>
+<script src="/js/early.js"></script>
+<script type="module" src="/js/app-K2OCANR3.js"></script>
+</body>
+</html>

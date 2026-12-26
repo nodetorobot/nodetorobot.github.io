@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MuJoCo online: physics simulation of robots in the browser · NodeToRobot</title>
+<meta name="description" content="Run MuJoCo in the browser: let an SO-101 arm stack cubes, drive a robot dog, a balancing robot and a drone, load your own MJCF or URDF model, and control it with a ROS 2 node in Python. Free, nothing to install.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.supabase.co https://api.github.com https://raw.githubusercontent.com https://media.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#ffc21a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NodeToRobot">
+<meta property="og:title" content="MuJoCo online: physics simulation of robots in the browser">
+<meta property="og:description" content="Run MuJoCo in the browser: let an SO-101 arm stack cubes, drive a robot dog, a balancing robot and a drone, load your own MJCF or URDF model, and control it with a ROS 2 node in Python. Free, nothing to install.">
+<meta property="og:image" content="https://nodetorobot.github.io/og.jpg">
+<meta property="og:url" content="https://nodetorobot.github.io/tools/mujoco-online">
+<link rel="canonical" href="https://nodetorobot.github.io/tools/mujoco-online">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-g4eQTu7d.css">
+<link rel="preload" href="/fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/m-plus-1-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"MuJoCo online","applicationCategory":"DeveloperApplication","operatingSystem":"Any, in the browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","category":"Free"},"creator":{"@type":"Person","@id":"https://nodetorobot.github.io/about#who","name":"Sai Sumedh P","jobTitle":"Robotics and automation engineering student","url":"https://github.com/sai-sumedh-p","sameAs":["https://github.com/sai-sumedh-p","https://www.linkedin.com/in/sai-sumedh-pedarla/","https://sai-sumedh-p.github.io/portfolio_website/"]},"description":"Run MuJoCo in the browser: let an SO-101 arm stack cubes, drive a robot dog, a balancing robot and a drone, load your own MJCF or URDF model, and control it with a ROS 2 node in Python. Free, nothing to install.","url":"https://nodetorobot.github.io/tools/mujoco-online","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","@id":"https://nodetorobot.github.io/#site","name":"NodeToRobot","url":"https://nodetorobot.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NodeToRobot","item":"https://nodetorobot.github.io/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://nodetorobot.github.io/tools"},{"@type":"ListItem","position":3,"name":"MuJoCo online: physics simulation of robots in the browser","item":"https://nodetorobot.github.io/tools/mujoco-online"}]}]}</script>
+<meta content="Sai Sumedh P" name="author"><link rel="modulepreload" href="/js/parts/chunk-P7V66I2T.js">
+<link rel="modulepreload" href="/js/parts/chunk-JJ42V7RL.js">
+<link rel="modulepreload" href="/js/parts/chunk-Q5ZNC7H5.js">
+<link rel="modulepreload" href="/js/parts/chunk-RPPVM5CG.js">
+<link rel="modulepreload" href="/js/parts/chunk-OLQBP5W6.js">
+<link rel="modulepreload" href="/js/parts/chunk-6O4BTS4K.js">
+<link rel="modulepreload" href="/js/parts/chunk-SLUIXWCC.js">
+<link rel="modulepreload" href="/js/parts/chunk-2SA5ZUSS.js">
+<link rel="modulepreload" href="/js/parts/chunk-PEB6ZA2G.js">
+<link rel="modulepreload" href="/js/parts/chunk-BODCYOTN.js">
+<link rel="modulepreload" href="/js/parts/chunk-I4U4BNMZ.js">
+<link rel="modulepreload" href="/js/parts/chunk-OR64YBTE.js">
+<link rel="modulepreload" href="/js/parts/chunk-PFR67E7G.js">
+<script type="application/json" id="later">["/js/parts/tools-7RTKVI5I.js","/js/parts/chunk-X6LAWN5Y.js","/js/parts/chunk-M4TKK4PX.js","/js/parts/chunk-52I2UYFC.js","/js/parts/chunk-6THZLRQF.js"]</script>
+</head>
+<body class="at-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <a class="logo" href="/" aria-label="NodeToRobot, home"><svg viewBox="0 0 40 34" width="36" height="31" aria-hidden="true"><path d="M8 26L17 17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" /><circle cx="7" cy="27" r="5.4" fill="currentColor" /><path d="M26.5 6.5V2.6" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><rect x="14.5" y="6.5" width="24" height="18" rx="6.5" fill="currentColor" /><circle cx="22" cy="15.5" r="2.7" class="logo-hole" /><circle cx="31" cy="15.5" r="2.7" class="logo-hole" /></svg><span>NodeToRobot</span></a>
+  <nav aria-label="Main"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a></nav>
+  <div class="top-end"><button class="top-find" id="find-btn" type="button" aria-label="Search the site" title="Search (press /)"></button> <button class="top-acc" type="button" data-account="" hidden>Sign in</button> <a class="chip" href="/progress" id="top-progress" hidden></a> <a class="btn small" href="/start" id="top-cta">Start here</a> <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button></div>
+</header>
+<div id="menu" hidden><nav aria-label="Menu"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a> <a href="/progress">Your progress</a> <button type="button" data-account="" hidden>Sign in</button> <a href="/lab-exam">Lab exam</a> <a href="/about">About this site</a></nav></div>
+<main id="main" tabindex="-1">
+
+<div data-ready="tools/physics" id="view"><div class="page"><div class="tool-app"><header class="app-head"><a class="app-back" href="/tools" aria-label="All tools">‹</a><h1>Physics lab with MuJoCo</h1><p>Real MuJoCo physics. Drive the robots by hand or with a ROS 2 program.</p><div class="app-actions"><span class="mini">…</span></div></header><div class="tool"><div class="gallery"><span class="gal-item"></span></div><div class="app-body"><div class="app-view"><p class="lab-wait">The tool starts here in a moment. It needs JavaScript.</p></div><div class="app-side"></div></div></div></div><section class="wrap tool-about prose"><h3>What you can do in it</h3><ul><li><strong>Arm and cubes:</strong> click on a cube, and an SO-101 arm picks it up. Click on a place, and it puts it there. The site turns your moves into a ROS 2 program.</li><li><strong>Robot dog, balancing robot, drone:</strong> drive them with the arrow keys, push them, and see how the controller saves them.</li><li><strong>Tower and dominoes:</strong> knock them over, in slow motion or on the Moon.</li><li><strong>Curves:</strong> watch what each joint does while you change gravity, friction and gains.</li><li><strong>Your own robot:</strong> open an MJCF or URDF file from a folder or from GitHub, change it, and see the effect at once. After a mistake, the lab names the line, and the last version that worked goes on.</li><li><strong>Known robots:</strong> the Unitree Go2 walks and the tiny Crazyflie flies with the arrow keys. Franka Panda, WidowX 250 and the Shadow Hand move every joint.</li><li><strong>Other robot dogs and drones:</strong> open one from GitHub, for example Spot or ANYmal from the <a href="https://github.com/google-deepmind/mujoco_menagerie" target="_blank" rel="noopener">MuJoCo Menagerie</a>. The lab finds the legs or the propellers by itself, and you can drive it.</li></ul><p>Every scene has its program: a ROS 2 node in Python that you can change and start.</p><h3>Is that the real MuJoCo?</h3><p>Yes. It is MuJoCo 4, compiled for the browser. The same model gives the same movement as on your computer. The part around it, the terminal with ROS 2, is a simulation for learning.</p><h3>What it is good for</h3><ul><li>To find out if your model stands, falls or explodes, before you install anything.</li><li>To learn what mass, friction, damping and gains do.</li><li>To write your first controller for a robot arm without breaking one.</li></ul><p>For training with thousands of robots at once, you need a computer with a graphics card.</p></section></div></div>
+</main>
+<footer class="foot" id="foot"><div class="wrap"><p><strong>NodeToRobot</strong> Node to robot: from your first node to a working robot. Built by <a href="/about#who">Sai Sumedh P</a>.</p><nav aria-label="Footer"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a> <a href="/progress">Your progress</a> <a href="/lab-exam">Lab exam</a> <a href="/teachers">For teachers</a> <a data-source="" hidden rel="noopener">Source code</a> <a href="/about">About this site</a> <a href="/film">The film</a> <a href="https://www.youtube.com/@NodeToRobot" rel="noopener">YouTube</a> <a href="https://www.linkedin.com/company/nodetorobot" rel="noopener">LinkedIn</a> <a href="/privacy">Privacy</a> <a href="/about" data-feedback="">Report a problem</a></nav><p class="foot-read"><b>To read</b><a href="/guides/ros2-roadmap">ROS 2 roadmap</a> <a href="/guides/ros2-without-ubuntu">ROS 2 without Ubuntu</a> <a href="/programs">Example programs</a> <a href="/errors">Error messages</a> <a href="/guides/cmd-vel-robot-does-not-move">The robot does not move</a> <a href="/guides/humble-jazzy-or-lyrical">Humble, Jazzy or Lyrical?</a> <a href="/guides/ros2-interview-questions">Interview questions</a> <a href="/guides/ros2-course-plan">Course plan</a></p><p class="fine">ROS is a trademark of Open Source Robotics Foundation, Inc. NodeToRobot is independent and is not endorsed by it. The terminal runs a simulation of ROS&#160;2 written for the browser. Free to use, not free to copy: <a href="/about#copy">what you may do with it</a>.</p></div></footer>
+<noscript><p style="padding:24px">NodeToRobot needs JavaScript for its terminal and simulator. The <a href="/learn">written explanations</a> work without it.</p></noscript>
+<script src="/js/early.js"></script>
+<script type="module" src="/js/app-K2OCANR3.js"></script>
+</body>
+</html>

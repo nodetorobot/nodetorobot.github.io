@@ -1,0 +1,1 @@
+import{a,c as b,e as c,f as d,g as e,h as f,i as g,j as h,k as i,l as j,m as k,n as l}from"./chunk-KM6OIEHI.js";import"./chunk-BODCYOTN.js";import"./chunk-PFR67E7G.js";export{l as KitModel,a as PARTS,c as T,k as fuse,f as light,b as makeParts,j as painting,e as plastic,h as ratio,i as shoot,d as studio,g as warmUp};

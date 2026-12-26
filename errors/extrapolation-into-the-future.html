@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lookup would require extrapolation into the future: what to do · NodeToRobot</title>
+<meta name="description" content="You asked for a moment that has no data yet, often &quot;now&quot;. How to find the reason in ROS 2 and what helps, step by step.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.supabase.co https://api.github.com https://raw.githubusercontent.com https://media.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#ffc21a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NodeToRobot">
+<meta property="og:title" content="Lookup would require extrapolation into the future: what to do">
+<meta property="og:description" content="You asked for a moment that has no data yet, often &quot;now&quot;. How to find the reason in ROS 2 and what helps, step by step.">
+<meta property="og:image" content="https://nodetorobot.github.io/og.jpg">
+<meta property="og:url" content="https://nodetorobot.github.io/errors/extrapolation-into-the-future">
+<link rel="canonical" href="https://nodetorobot.github.io/errors/extrapolation-into-the-future">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-g4eQTu7d.css">
+<link rel="preload" href="/fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/m-plus-1-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Lookup would require extrapolation into the future: what to do","author":{"@type":"Person","@id":"https://nodetorobot.github.io/about#who","name":"Sai Sumedh P","jobTitle":"Robotics and automation engineering student","url":"https://github.com/sai-sumedh-p","sameAs":["https://github.com/sai-sumedh-p","https://www.linkedin.com/in/sai-sumedh-pedarla/","https://sai-sumedh-p.github.io/portfolio_website/"]},"publisher":{"@type":"Person","@id":"https://nodetorobot.github.io/about#who","name":"Sai Sumedh P","jobTitle":"Robotics and automation engineering student","url":"https://github.com/sai-sumedh-p","sameAs":["https://github.com/sai-sumedh-p","https://www.linkedin.com/in/sai-sumedh-pedarla/","https://sai-sumedh-p.github.io/portfolio_website/"]},"description":"You asked for a moment that has no data yet, often \"now\". How to find the reason in ROS 2 and what helps, step by step.","url":"https://nodetorobot.github.io/errors/extrapolation-into-the-future","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","@id":"https://nodetorobot.github.io/#site","name":"NodeToRobot","url":"https://nodetorobot.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NodeToRobot","item":"https://nodetorobot.github.io/"},{"@type":"ListItem","position":2,"name":"Error messages","item":"https://nodetorobot.github.io/errors"},{"@type":"ListItem","position":3,"name":"Frames, URDF and RViz","item":"https://nodetorobot.github.io/errors/tf"},{"@type":"ListItem","position":4,"name":"Lookup would require extrapolation into the future: what to do","item":"https://nodetorobot.github.io/errors/extrapolation-into-the-future"}]}]}</script>
+<meta content="Sai Sumedh P" name="author"><link rel="modulepreload" href="/js/parts/chunk-P7V66I2T.js">
+<link rel="modulepreload" href="/js/parts/chunk-JJ42V7RL.js">
+<link rel="modulepreload" href="/js/parts/chunk-Q5ZNC7H5.js">
+<link rel="modulepreload" href="/js/parts/chunk-RPPVM5CG.js">
+<link rel="modulepreload" href="/js/parts/chunk-OLQBP5W6.js">
+<link rel="modulepreload" href="/js/parts/chunk-6O4BTS4K.js">
+<link rel="modulepreload" href="/js/parts/chunk-SLUIXWCC.js">
+<link rel="modulepreload" href="/js/parts/chunk-2SA5ZUSS.js">
+<link rel="modulepreload" href="/js/parts/chunk-PEB6ZA2G.js">
+<link rel="modulepreload" href="/js/parts/chunk-BODCYOTN.js">
+<link rel="modulepreload" href="/js/parts/chunk-I4U4BNMZ.js">
+<link rel="modulepreload" href="/js/parts/chunk-OR64YBTE.js">
+<link rel="modulepreload" href="/js/parts/chunk-PFR67E7G.js">
+</head>
+<body data-plain="" class="at-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <a class="logo" href="/" aria-label="NodeToRobot, home"><svg viewBox="0 0 40 34" width="36" height="31" aria-hidden="true"><path d="M8 26L17 17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" /><circle cx="7" cy="27" r="5.4" fill="currentColor" /><path d="M26.5 6.5V2.6" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><rect x="14.5" y="6.5" width="24" height="18" rx="6.5" fill="currentColor" /><circle cx="22" cy="15.5" r="2.7" class="logo-hole" /><circle cx="31" cy="15.5" r="2.7" class="logo-hole" /></svg><span>NodeToRobot</span></a>
+  <nav aria-label="Main"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a></nav>
+  <div class="top-end"><button class="top-find" id="find-btn" type="button" aria-label="Search the site" title="Search (press /)"></button> <button class="top-acc" type="button" data-account="" hidden>Sign in</button> <a class="chip" href="/progress" id="top-progress" hidden></a> <a class="btn small" href="/start" id="top-cta">Start here</a> <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button></div>
+</header>
+<div id="menu" hidden><nav aria-label="Menu"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a> <a href="/progress">Your progress</a> <button type="button" data-account="" hidden>Sign in</button> <a href="/lab-exam">Lab exam</a> <a href="/about">About this site</a></nav></div>
+<main id="main" tabindex="-1">
+
+<div id="view"><div class="page"><div class="wrap learn"><div class="err-page"><p class="con-where"><a href="/errors">All error messages</a> / <a href="/errors/tf">Frames, URDF and RViz</a></p><h1 class="err-h"><code>Lookup would require extrapolation into the future</code></h1><p class="lede">You asked for a moment that has no data yet, often "now". The newest transform is always a little old.</p><p class="err-help"><strong>This helps most often:</strong></p><div class="code"><pre><code>rclpy.time.Time()</code></pre></div><p>Time zero means the latest one available. Or pass a short timeout.</p><h2>Step by step</h2><ol class="err-steps"><li><div class="prose"><p>You ask for "now", but the newest transform is some milliseconds old. Ask for the newest one instead: time zero.</p></div><div class="code"><pre><code>t = self.buffer.lookup_transform(<i class="t-s">'map'</i>, <i class="t-s">'base_link'</i>, rclpy.time.Time())</code></pre></div></li><li><div class="prose"><p>You need the transform for exactly the time of a message? Then wait a moment for it.</p></div><div class="code"><pre><code>t = self.buffer.lookup_transform(
+    <i class="t-s">'map'</i>, msg.header.frame_id, msg.header.stamp,
+    timeout=Duration(seconds=0.2))</code></pre></div></li><li><div class="prose"><p>How late do transforms arrive?</p></div><div class="code"><pre><code><i class="t-k">ros2</i> run tf2_ros tf2_monitor map base_link</code></pre></div></li><li><div class="prose"><p>Two computers? Their clocks may differ. Compare them, and let <code>chrony</code> keep them equal.</p></div><div class="code"><pre><code>date +%s.%N
+ssh robot date +%s.%N</code></pre></div></li><li><div class="prose"><p>In a simulation, all nodes need the same clock.</p></div><div class="code"><pre><code><i class="t-k">ros2</i> param get /my_node use_sim_time</code></pre></div></li></ol><h2>Try it without risk</h2><p><a href="/levels/7-3-use-transforms-in-your-code">Use transforms in your own code</a>. It runs in your browser, and nothing can break.</p><h2>The same problem in other words</h2><ul class="err-also"><li><code>Lookup would require extrapolation into the future. Requested time 12.4 but the latest data is at time 12.3, when looking up transform from frame [base_link] to frame [map]</code></li><li><code>tf2_ros.ExtrapolationException</code></li></ul><section class="learn-end"><h2>Read on</h2><ul class="learn-list"><li><a href="/learn/frames">Frames and tf2, explained simply</a></li><li><a href="/errors/extrapolation-into-the-past"><code>Lookup would require extrapolation into the past</code></a></li><li><a href="/errors/frame-does-not-exist"><code>"base_link" passed to lookupTransform argument source_frame does not exist</code></a></li><li><a href="/errors/tf-has-two-or-more-unconnected-trees"><code>Tf has two or more unconnected trees</code></a></li><li><a href="/errors/tf-old-data-ignoring-data-from-the-past"><code>Warning: TF_OLD_DATA ignoring data from the past for frame wheel</code></a></li><li><a href="/errors/message-filter-dropping-message"><code>Message Filter dropping message: frame 'base_scan'</code></a></li><li><a href="/errors/rviz-stereo-is-not-supported"><code>Stereo is NOT SUPPORTED</code></a></li></ul></section></div></div></div></div>
+</main>
+<footer class="foot" id="foot"><div class="wrap"><p><strong>NodeToRobot</strong> Node to robot: from your first node to a working robot. Built by <a href="/about#who">Sai Sumedh P</a>.</p><nav aria-label="Footer"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a> <a href="/progress">Your progress</a> <a href="/lab-exam">Lab exam</a> <a href="/teachers">For teachers</a> <a data-source="" hidden rel="noopener">Source code</a> <a href="/about">About this site</a> <a href="/film">The film</a> <a href="https://www.youtube.com/@NodeToRobot" rel="noopener">YouTube</a> <a href="https://www.linkedin.com/company/nodetorobot" rel="noopener">LinkedIn</a> <a href="/privacy">Privacy</a> <a href="/about" data-feedback="">Report a problem</a></nav><p class="foot-read"><b>To read</b><a href="/guides/ros2-roadmap">ROS 2 roadmap</a> <a href="/guides/ros2-without-ubuntu">ROS 2 without Ubuntu</a> <a href="/programs">Example programs</a> <a href="/errors">Error messages</a> <a href="/guides/cmd-vel-robot-does-not-move">The robot does not move</a> <a href="/guides/humble-jazzy-or-lyrical">Humble, Jazzy or Lyrical?</a> <a href="/guides/ros2-interview-questions">Interview questions</a> <a href="/guides/ros2-course-plan">Course plan</a></p><p class="fine">ROS is a trademark of Open Source Robotics Foundation, Inc. NodeToRobot is independent and is not endorsed by it. The terminal runs a simulation of ROS&#160;2 written for the browser. Free to use, not free to copy: <a href="/about#copy">what you may do with it</a>.</p></div></footer>
+<noscript><p style="padding:24px">NodeToRobot needs JavaScript for its terminal and simulator. The <a href="/learn">written explanations</a> work without it.</p></noscript>
+<script src="/js/early.js"></script>
+<script type="module" src="/js/app-K2OCANR3.js"></script>
+</body>
+</html>

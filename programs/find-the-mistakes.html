@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ROS 2 node with three mistakes: find them and repair it · NodeToRobot</title>
+<meta name="description" content="A small rclpy node that does not work: one mistake keeps it from starting, one stops it when a message arrives, and one is silent. With the answers and the repaired program.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.supabase.co https://api.github.com https://raw.githubusercontent.com https://media.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#ffc21a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NodeToRobot">
+<meta property="og:title" content="ROS 2 node with three mistakes: find them and repair it">
+<meta property="og:description" content="A small rclpy node that does not work: one mistake keeps it from starting, one stops it when a message arrives, and one is silent. With the answers and the repaired program.">
+<meta property="og:image" content="https://nodetorobot.github.io/og.jpg">
+<meta property="og:url" content="https://nodetorobot.github.io/programs/find-the-mistakes">
+<link rel="canonical" href="https://nodetorobot.github.io/programs/find-the-mistakes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-g4eQTu7d.css">
+<link rel="preload" href="/fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/m-plus-1-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"ROS 2 node with three mistakes: find them and repair it","author":{"@type":"Person","@id":"https://nodetorobot.github.io/about#who","name":"Sai Sumedh P","jobTitle":"Robotics and automation engineering student","url":"https://github.com/sai-sumedh-p","sameAs":["https://github.com/sai-sumedh-p","https://www.linkedin.com/in/sai-sumedh-pedarla/","https://sai-sumedh-p.github.io/portfolio_website/"]},"publisher":{"@type":"Person","@id":"https://nodetorobot.github.io/about#who","name":"Sai Sumedh P","jobTitle":"Robotics and automation engineering student","url":"https://github.com/sai-sumedh-p","sameAs":["https://github.com/sai-sumedh-p","https://www.linkedin.com/in/sai-sumedh-pedarla/","https://sai-sumedh-p.github.io/portfolio_website/"]},"description":"A small rclpy node that does not work: one mistake keeps it from starting, one stops it when a message arrives, and one is silent. With the answers and the repaired program.","url":"https://nodetorobot.github.io/programs/find-the-mistakes","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","@id":"https://nodetorobot.github.io/#site","name":"NodeToRobot","url":"https://nodetorobot.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NodeToRobot","item":"https://nodetorobot.github.io/"},{"@type":"ListItem","position":2,"name":"Example programs","item":"https://nodetorobot.github.io/programs"},{"@type":"ListItem","position":3,"name":"ROS 2 node with three mistakes: find them and repair it","item":"https://nodetorobot.github.io/programs/find-the-mistakes"}]}]}</script>
+<meta content="Sai Sumedh P" name="author"><link rel="modulepreload" href="/js/parts/chunk-P7V66I2T.js">
+<link rel="modulepreload" href="/js/parts/chunk-JJ42V7RL.js">
+<link rel="modulepreload" href="/js/parts/chunk-Q5ZNC7H5.js">
+<link rel="modulepreload" href="/js/parts/chunk-RPPVM5CG.js">
+<link rel="modulepreload" href="/js/parts/chunk-OLQBP5W6.js">
+<link rel="modulepreload" href="/js/parts/chunk-6O4BTS4K.js">
+<link rel="modulepreload" href="/js/parts/chunk-SLUIXWCC.js">
+<link rel="modulepreload" href="/js/parts/chunk-2SA5ZUSS.js">
+<link rel="modulepreload" href="/js/parts/chunk-PEB6ZA2G.js">
+<link rel="modulepreload" href="/js/parts/chunk-BODCYOTN.js">
+<link rel="modulepreload" href="/js/parts/chunk-I4U4BNMZ.js">
+<link rel="modulepreload" href="/js/parts/chunk-OR64YBTE.js">
+<link rel="modulepreload" href="/js/parts/chunk-PFR67E7G.js">
+</head>
+<body data-plain="" class="at-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <a class="logo" href="/" aria-label="NodeToRobot, home"><svg viewBox="0 0 40 34" width="36" height="31" aria-hidden="true"><path d="M8 26L17 17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" /><circle cx="7" cy="27" r="5.4" fill="currentColor" /><path d="M26.5 6.5V2.6" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><rect x="14.5" y="6.5" width="24" height="18" rx="6.5" fill="currentColor" /><circle cx="22" cy="15.5" r="2.7" class="logo-hole" /><circle cx="31" cy="15.5" r="2.7" class="logo-hole" /></svg><span>NodeToRobot</span></a>
+  <nav aria-label="Main"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a></nav>
+  <div class="top-end"><button class="top-find" id="find-btn" type="button" aria-label="Search the site" title="Search (press /)"></button> <button class="top-acc" type="button" data-account="" hidden>Sign in</button> <a class="chip" href="/progress" id="top-progress" hidden></a> <a class="btn small" href="/start" id="top-cta">Start here</a> <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button></div>
+</header>
+<div id="menu" hidden><nav aria-label="Menu"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a> <a href="/progress">Your progress</a> <button type="button" data-account="" hidden>Sign in</button> <a href="/lab-exam">Lab exam</a> <a href="/about">About this site</a></nav></div>
+<main id="main" tabindex="-1">
+
+<div id="view"><div class="page"><div class="wrap learn"><article><p class="con-where"><a href="/programs">All example programs</a></p><h1>Repair a program</h1><p class="lede">Somebody has written a node, or a server and its client, and it does not work. Read the errors, and find three mistakes.</p><div class="ticket report prose"><p>A robot dog climbs over rubble and looks for people. If its body leans too far to one side, it falls over.</p><p>Somebody has written the program for it, and it does not work. It is <code>tilt_guard</code> in the package <code>dog_control</code>, in the workspace <code>~/ros2_ws</code>. The sensor is all right: <code>ros2 run dog_sim body_sensor</code> publishes the orientation and the speed of the body on <code>/dog/body</code>, with the type <code>dog_interfaces/msg/BodyState</code>.</p><p>This is what <code>tilt_guard</code> should do: it calculates the tilt of the body in degrees. For a quaternion of length 1, it is acos(1 - 2(x² + y²)). It compares the result with its parameter <code>max_tilt</code>, which is <code>22.0</code> at the start. For every message, it publishes a <code>std_msgs/msg/String</code> on <code>/dog/balance</code>. The text begins with <code>STABLE</code>, or with <code>FALLING</code> if the result is above the limit.</p><p><strong>There are three mistakes in it.</strong> The first one keeps it from starting. The second one stops it when a message arrives. The third one makes no noise at all.</p></div><p><a class="btn big" href="/exercises/repair#2">Repair it yourself in the browser</a> <span class="fine">Nothing to install. The page checks your work, and tells you what is missing. About 20 minutes. There are 999 questions of this kind.</span></p><h2>The program, as it is</h2><p>Find the three mistakes before you read on.</p><div class="code"><div class="code-title">~/ros2_ws/src/dog_control/dog_control/tilt_guard.py</div><pre><code><i class="t-k">import</i> math
+
+<i class="t-k">import</i> rclpy
+<i class="t-k">from</i> dog_interfaces.msg <i class="t-k">import</i> BodyState
+<i class="t-k">from</i> rclpy.node <i class="t-k">import</i> Node
+<i class="t-k">from</i> std_msgs.msg <i class="t-k">import</i> String
+
+
+<i class="t-k">class</i> TiltGuard(Node):
+    <i class="t-k">def</i> __init__(<i class="t-b">self</i>):
+        <i class="t-b">super</i>().__init__()
+        <i class="t-b">self</i>.declare_parameter(<i class="t-s">'max_tilt'</i>, <i class="t-n">22.0</i>)
+        <i class="t-b">self</i>.create_subscription(BodyState, <i class="t-s">'/dog/body'</i>, <i class="t-b">self</i>.on_message, <i class="t-n">10</i>)
+        <i class="t-b">self</i>.pub = <i class="t-b">self</i>.create_publisher(String, <i class="t-s">'/dog/balance'</i>, <i class="t-n">10</i>)
+
+    <i class="t-k">def</i> on_message(<i class="t-b">self</i>, msg):
+        limit = <i class="t-b">self</i>.get_parameter(<i class="t-s">'max_tilt'</i>).value
+        q = msg.orientation
+        tilt = math.degrees(math.acos(<i class="t-n">1</i> - <i class="t-n">2</i> * (q.x ** <i class="t-n">2</i> + q.y ** <i class="t-n">2</i>)))
+        status = String()
+        <i class="t-k">if</i> tilt &lt; limit:
+            status.data = <i class="t-s">f'FALLING: {tilt:.2f} degrees, the limit is {limit}'</i>
+        <i class="t-k">else</i>:
+            status.data = <i class="t-s">f'STABLE: {tilt:.2f} degrees'</i>
+        <i class="t-b">self</i>.pub.publish(status.data)
+        <i class="t-b">self</i>.get_logger().info(status.data)
+
+
+<i class="t-k">def</i> main():
+    rclpy.init()
+    rclpy.spin(TiltGuard())
+
+
+<i class="t-k">if</i> __name__ == <i class="t-s">'__main__'</i>:
+    main()
+</code></pre></div><h2>The solution, step by step</h2><p><strong>What was wrong?</strong> <strong>1.</strong> The node had no name. It goes into <code>super().__init__('tilt_guard')</code>. <strong>2.</strong> The publisher got the text alone. It needs the whole message, and the text is only its field <code>data</code>. <strong>3.</strong> The comparison was the wrong way round. A value is bad if it is above the limit.</p>
+<div class="code"><div class="code-title">~/ros2_ws/src/dog_control/dog_control/tilt_guard.py</div><pre><code><i class="t-k">import</i> math
+
+<i class="t-k">import</i> rclpy
+<i class="t-k">from</i> dog_interfaces.msg <i class="t-k">import</i> BodyState
+<i class="t-k">from</i> rclpy.node <i class="t-k">import</i> Node
+<i class="t-k">from</i> std_msgs.msg <i class="t-k">import</i> String
+
+
+<i class="t-k">class</i> TiltGuard(Node):
+    <i class="t-k">def</i> __init__(<i class="t-b">self</i>):
+        <i class="t-b">super</i>().__init__(<i class="t-s">'tilt_guard'</i>)
+        <i class="t-b">self</i>.declare_parameter(<i class="t-s">'max_tilt'</i>, <i class="t-n">22.0</i>)
+        <i class="t-b">self</i>.create_subscription(BodyState, <i class="t-s">'/dog/body'</i>, <i class="t-b">self</i>.on_message, <i class="t-n">10</i>)
+        <i class="t-b">self</i>.pub = <i class="t-b">self</i>.create_publisher(String, <i class="t-s">'/dog/balance'</i>, <i class="t-n">10</i>)
+
+    <i class="t-k">def</i> on_message(<i class="t-b">self</i>, msg):
+        limit = <i class="t-b">self</i>.get_parameter(<i class="t-s">'max_tilt'</i>).value
+        q = msg.orientation
+        tilt = math.degrees(math.acos(<i class="t-n">1</i> - <i class="t-n">2</i> * (q.x ** <i class="t-n">2</i> + q.y ** <i class="t-n">2</i>)))
+        status = String()
+        <i class="t-k">if</i> tilt &gt; limit:
+            status.data = <i class="t-s">f'FALLING: {tilt:.2f} degrees, the limit is {limit}'</i>
+        <i class="t-k">else</i>:
+            status.data = <i class="t-s">f'STABLE: {tilt:.2f} degrees'</i>
+        <i class="t-b">self</i>.pub.publish(status)
+        <i class="t-b">self</i>.get_logger().info(status.data)
+
+
+<i class="t-k">def</i> main():
+    rclpy.init()
+    rclpy.spin(TiltGuard())
+
+
+<i class="t-k">if</i> __name__ == <i class="t-s">'__main__'</i>:
+    main()
+</code></pre></div>
+<p><strong>Start the program.</strong> After <code>ros2 run</code> comes first the package and then the program.</p>
+<div class="code"><div class="code-title">Terminal 1</div><pre><code><i class="t-k">ros2</i> run dog_sim body_sensor</code></pre></div>
+<p><strong>Build.</strong> Always in the top folder of the workspace, never in <code>src</code>. Afterwards, this terminal has to learn what is new: <code>source install/setup.bash</code>.</p>
+<div class="code"><div class="code-title">Terminal 2</div><pre><code><i class="t-k">colcon</i> build <span class="nb">--symlink-install</span>
+<i class="t-k">source</i> install/setup.bash</code></pre></div>
+<p><strong>Start the program.</strong> After <code>ros2 run</code> comes first the package and then the program.</p>
+<div class="code"><div class="code-title">Terminal 2</div><pre><code><i class="t-k">ros2</i> run dog_control tilt_guard</code></pre></div>
+<p><strong>Change the limit while it runs.</strong> You do not have to start anything again: the next message is already judged with the new value.</p>
+<div class="code"><div class="code-title">Terminal 3</div><pre><code><i class="t-k">ros2</i> param set /tilt_guard max_tilt 13.2</code></pre></div><h2>Questions about it</h2><div class="prose"><p><strong>What was wrong?</strong></p><ol><li>The node had no name. It goes into <code>super().__init__('tilt_guard')</code>.</li><li>The publisher got the text alone. It needs the whole message, and the text is only its field <code>data</code>.</li><li>The comparison was the wrong way round. A value is bad if it is above the limit.</li></ol><p><strong>Which mistake costs the most time?</strong> The one without a message. The program runs, and only the answers are missing or wrong. So look at what comes in and what goes out: <code>ros2 node info</code>, <code>ros2 topic info</code> and <code>ros2 topic echo</code>.</p><p><strong>How do you read a long error?</strong> From the bottom. The last line says what happened. Then go up to the lowest line with your own file: there it happened. The lines from <code>/opt/ros</code> only show the way through <code>rclpy</code>.</p><p><strong>Why fix one mistake at a time?</strong> Every start shows only the first problem. If you change three things at once, you do not know which one has helped.</p></div><section class="learn-end"><h2>The other programs</h2><h3>Whole systems</h3><ul class="learn-list"><li><a href="/programs/custom-message-publisher">One node, two topics</a> One program sends a standard message and a message of your own, again and again.</li><li><a href="/programs/subscriber-with-parameter">Listen, decide, tell</a> The sensor is there already. Write the node that judges every message, with a limit that can be changed.</li><li><a href="/programs/inspect-a-running-system">Look into a running system</a> Nothing to write. Find out with commands who sends what, how often, and what is wrong.</li><li><a href="/programs/three-nodes-custom-message">Three nodes and a message of your own</a> A sensor, a guard and a logger: a small system, complete, from an empty folder.</li><li><a href="/programs/emergency-stop">Three nodes and an emergency stop</a> Standard messages for a sensor, the speed and the position, and a flag that stops the robot.</li><li><a href="/programs/custom-service">A service with a type of your own</a> One program answers, the other one asks. You define the question and the answer.</li><li><a href="/programs/custom-action">A long job that reports its progress</a> An action with a type of your own: a goal, news on the way, a result, and a way to cancel.</li><li><a href="/programs/safety-system">The complete safety system</a> Harder than an exam: a stop that stays, a reset, a sensor that falls silent, QoS, and one launch file for everything.</li></ul><h3>Single programs</h3><ul class="learn-list"><li><a href="/programs/commands">Commands only</a> A second turtle, a blue background and a recording, without writing a program.</li><li><a href="/programs/talker">Talker and listener</a> A publisher and a subscriber in a package of your own. The most common question of all.</li><li><a href="/programs/circle">Drive the turtle in a circle</a> A node that sends movement commands and has a parameter.</li><li><a href="/programs/adder">Service and client</a> One program adds two numbers, the other one asks it.</li><li><a href="/programs/launch">One command starts everything</a> A launch file with namespaces and remappings: one turtle copies the other.</li><li><a href="/programs/square">Drive a square</a> Four sides, four corners, and stop in the right place.</li><li><a href="/programs/base">A robot base as a URDF</a> A box with two wheels: links, joints and axes.</li><li><a href="/programs/interface">A service type of your own</a> Define a type, build it, and write the node that answers.</li><li><a href="/programs/fibonacci">An action server</a> A long job with a goal, news on the way, and a result.</li></ul></section></article></div></div></div>
+</main>
+<footer class="foot" id="foot"><div class="wrap"><p><strong>NodeToRobot</strong> Node to robot: from your first node to a working robot. Built by <a href="/about#who">Sai Sumedh P</a>.</p><nav aria-label="Footer"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a> <a href="/progress">Your progress</a> <a href="/lab-exam">Lab exam</a> <a href="/teachers">For teachers</a> <a data-source="" hidden rel="noopener">Source code</a> <a href="/about">About this site</a> <a href="/film">The film</a> <a href="https://www.youtube.com/@NodeToRobot" rel="noopener">YouTube</a> <a href="https://www.linkedin.com/company/nodetorobot" rel="noopener">LinkedIn</a> <a href="/privacy">Privacy</a> <a href="/about" data-feedback="">Report a problem</a></nav><p class="foot-read"><b>To read</b><a href="/guides/ros2-roadmap">ROS 2 roadmap</a> <a href="/guides/ros2-without-ubuntu">ROS 2 without Ubuntu</a> <a href="/programs">Example programs</a> <a href="/errors">Error messages</a> <a href="/guides/cmd-vel-robot-does-not-move">The robot does not move</a> <a href="/guides/humble-jazzy-or-lyrical">Humble, Jazzy or Lyrical?</a> <a href="/guides/ros2-interview-questions">Interview questions</a> <a href="/guides/ros2-course-plan">Course plan</a></p><p class="fine">ROS is a trademark of Open Source Robotics Foundation, Inc. NodeToRobot is independent and is not endorsed by it. The terminal runs a simulation of ROS&#160;2 written for the browser. Free to use, not free to copy: <a href="/about#copy">what you may do with it</a>.</p></div></footer>
+<noscript><p style="padding:24px">NodeToRobot needs JavaScript for its terminal and simulator. The <a href="/learn">written explanations</a> work without it.</p></noscript>
+<script src="/js/early.js"></script>
+<script type="module" src="/js/app-K2OCANR3.js"></script>
+</body>
+</html>

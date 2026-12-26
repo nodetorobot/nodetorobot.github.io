@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ROS 2 custom message in Python: publisher with a nested type · NodeToRobot</title>
+<meta name="description" content="Define your own .msg file with a geometry_msgs type in it, build it, and publish it together with a standard message from one rclpy node: every file, complete.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.supabase.co https://api.github.com https://raw.githubusercontent.com https://media.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#ffc21a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NodeToRobot">
+<meta property="og:title" content="ROS 2 custom message in Python: publisher with a nested type">
+<meta property="og:description" content="Define your own .msg file with a geometry_msgs type in it, build it, and publish it together with a standard message from one rclpy node: every file, complete.">
+<meta property="og:image" content="https://nodetorobot.github.io/og.jpg">
+<meta property="og:url" content="https://nodetorobot.github.io/programs/custom-message-publisher">
+<link rel="canonical" href="https://nodetorobot.github.io/programs/custom-message-publisher">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-g4eQTu7d.css">
+<link rel="preload" href="/fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/m-plus-1-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"ROS 2 custom message in Python: publisher with a nested type","author":{"@type":"Person","@id":"https://nodetorobot.github.io/about#who","name":"Sai Sumedh P","jobTitle":"Robotics and automation engineering student","url":"https://github.com/sai-sumedh-p","sameAs":["https://github.com/sai-sumedh-p","https://www.linkedin.com/in/sai-sumedh-pedarla/","https://sai-sumedh-p.github.io/portfolio_website/"]},"publisher":{"@type":"Person","@id":"https://nodetorobot.github.io/about#who","name":"Sai Sumedh P","jobTitle":"Robotics and automation engineering student","url":"https://github.com/sai-sumedh-p","sameAs":["https://github.com/sai-sumedh-p","https://www.linkedin.com/in/sai-sumedh-pedarla/","https://sai-sumedh-p.github.io/portfolio_website/"]},"description":"Define your own .msg file with a geometry_msgs type in it, build it, and publish it together with a standard message from one rclpy node: every file, complete.","url":"https://nodetorobot.github.io/programs/custom-message-publisher","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","@id":"https://nodetorobot.github.io/#site","name":"NodeToRobot","url":"https://nodetorobot.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NodeToRobot","item":"https://nodetorobot.github.io/"},{"@type":"ListItem","position":2,"name":"Example programs","item":"https://nodetorobot.github.io/programs"},{"@type":"ListItem","position":3,"name":"ROS 2 custom message in Python: publisher with a nested type","item":"https://nodetorobot.github.io/programs/custom-message-publisher"}]}]}</script>
+<meta content="Sai Sumedh P" name="author"><link rel="modulepreload" href="/js/parts/chunk-P7V66I2T.js">
+<link rel="modulepreload" href="/js/parts/chunk-JJ42V7RL.js">
+<link rel="modulepreload" href="/js/parts/chunk-Q5ZNC7H5.js">
+<link rel="modulepreload" href="/js/parts/chunk-RPPVM5CG.js">
+<link rel="modulepreload" href="/js/parts/chunk-OLQBP5W6.js">
+<link rel="modulepreload" href="/js/parts/chunk-6O4BTS4K.js">
+<link rel="modulepreload" href="/js/parts/chunk-SLUIXWCC.js">
+<link rel="modulepreload" href="/js/parts/chunk-2SA5ZUSS.js">
+<link rel="modulepreload" href="/js/parts/chunk-PEB6ZA2G.js">
+<link rel="modulepreload" href="/js/parts/chunk-BODCYOTN.js">
+<link rel="modulepreload" href="/js/parts/chunk-I4U4BNMZ.js">
+<link rel="modulepreload" href="/js/parts/chunk-OR64YBTE.js">
+<link rel="modulepreload" href="/js/parts/chunk-PFR67E7G.js">
+</head>
+<body data-plain="" class="at-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <a class="logo" href="/" aria-label="NodeToRobot, home"><svg viewBox="0 0 40 34" width="36" height="31" aria-hidden="true"><path d="M8 26L17 17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" /><circle cx="7" cy="27" r="5.4" fill="currentColor" /><path d="M26.5 6.5V2.6" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><rect x="14.5" y="6.5" width="24" height="18" rx="6.5" fill="currentColor" /><circle cx="22" cy="15.5" r="2.7" class="logo-hole" /><circle cx="31" cy="15.5" r="2.7" class="logo-hole" /></svg><span>NodeToRobot</span></a>
+  <nav aria-label="Main"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a></nav>
+  <div class="top-end"><button class="top-find" id="find-btn" type="button" aria-label="Search the site" title="Search (press /)"></button> <button class="top-acc" type="button" data-account="" hidden>Sign in</button> <a class="chip" href="/progress" id="top-progress" hidden></a> <a class="btn small" href="/start" id="top-cta">Start here</a> <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button></div>
+</header>
+<div id="menu" hidden><nav aria-label="Menu"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a> <a href="/progress">Your progress</a> <button type="button" data-account="" hidden>Sign in</button> <a href="/lab-exam">Lab exam</a> <a href="/about">About this site</a></nav></div>
+<main id="main" tabindex="-1">
+
+<div id="view"><div class="page"><div class="wrap learn"><article><p class="con-where"><a href="/programs">All example programs</a></p><h1>One node, two topics</h1><p class="lede">One program sends a standard message and a message of your own, again and again.</p><div class="ticket report prose"><p>A drone inspects the roof of a factory. It must not fly further away from its starting point than it can see. Somebody has to keep watch. For that, the robot has to report what it measures. Write the program that does so, in the workspace <code>~/inspector_ws</code>.</p><p>The package <code>inspector_interfaces</code> defines the message type <code>FlightState</code>:</p><div class="code"><pre tabindex="0"><code>string drone_id
+geometry_msgs/Point position
+float32 battery_percent</code></pre></div><p>The package <code>inspector_control</code> has one node, <code>inspector_reporter</code>. It has a timer, and sends two messages ten times a second:</p><ol><li>On <code>/inspector/pose</code>, a <code>geometry_msgs/msg/PoseStamped</code> with its position and orientation. The header has the current time and the frame <code>map</code>, and the orientation is a quaternion of length 1.</li><li>On <code>/inspector/flight</code>, a <code>FlightState</code> with the position and the battery. The values change, as they do on a real robot. The field <code>drone_id</code> always says <code>swift_2</code>.</li></ol><p>Each time, it also writes the values of both messages to the terminal.</p></div><p><a class="btn big" href="/exercises/report#4">Write it yourself in the browser</a> <span class="fine">Nothing to install. The page checks your work, and tells you what is missing. About 30 minutes. There are 999 questions of this kind.</span></p><h2>The solution, step by step</h2><p><strong>The workspace and its two packages.</strong> A workspace is a folder with a folder <code>src</code> in it. The type needs a package of its own, built with CMake, because it becomes code for Python and for C++. After <code><span class="nb">--dependencies</span></code> comes every package that the programs import. It is written into <code>package.xml</code> for you.</p>
+<div class="code"><div class="code-title">Terminal 1</div><pre><code><i class="t-k">mkdir</i> <span class="nb">-p</span> ~/inspector_ws/src
+<i class="t-k">cd</i> ~/inspector_ws/src
+<i class="t-k">ros2</i> pkg create inspector_interfaces <span class="nb">--build-type</span> ament_cmake
+<i class="t-k">ros2</i> pkg create inspector_control <span class="nb">--build-type</span> ament_python <span class="nb">--dependencies</span> rclpy geometry_msgs inspector_interfaces</code></pre></div>
+<p><strong>The type.</strong> One line for each field: first the type, then the name. A type of another package has two words here: <code>geometry_msgs/Point</code>, without <code>msg</code> in the middle.</p>
+<div class="code"><div class="code-title">~/inspector_ws/src/inspector_interfaces/msg/FlightState.msg</div><pre><code>string drone_id
+geometry_msgs/Point position
+float32 battery_percent
+</code></pre></div>
+<p><strong>Tell the build about it.</strong> <code>rosidl_generate_interfaces</code> turns the file into code for Python and C++. After <code>DEPENDENCIES</code> comes every package whose types are used in it, and each one also needs a <code>find_package</code>. <code>ament_package()</code> is always the last command.</p>
+<div class="code"><div class="code-title">~/inspector_ws/src/inspector_interfaces/CMakeLists.txt</div><pre><code>cmake_minimum_required(VERSION 3.20)
+project(inspector_interfaces)
+
+find_package(ament_cmake REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
+
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "msg/FlightState.msg"
+  DEPENDENCIES geometry_msgs
+)
+
+ament_package()
+</code></pre></div>
+<p><strong>The label of the package.</strong> The generator is needed to build it, the runtime to use it. The line with the group says that this package contains types.</p>
+<div class="code"><div class="code-title">~/inspector_ws/src/inspector_interfaces/package.xml</div><pre><code>&lt;?xml version=<i class="t-s">"1.0"</i>?<i class="t-k">&gt;</i>
+<i class="t-k">&lt;package</i> format=<i class="t-s">"3"</i><i class="t-k">&gt;</i>
+  <i class="t-k">&lt;name</i><i class="t-k">&gt;</i>inspector_interfaces<i class="t-k">&lt;/name</i><i class="t-k">&gt;</i>
+  <i class="t-k">&lt;version</i><i class="t-k">&gt;</i>0.0.0<i class="t-k">&lt;/version</i><i class="t-k">&gt;</i>
+  <i class="t-k">&lt;description</i><i class="t-k">&gt;</i>Types of our own<i class="t-k">&lt;/description</i><i class="t-k">&gt;</i>
+  <i class="t-k">&lt;maintainer</i> email=<i class="t-s">"kit@todo.todo"</i><i class="t-k">&gt;</i>kit<i class="t-k">&lt;/maintainer</i><i class="t-k">&gt;</i>
+  <i class="t-k">&lt;license</i><i class="t-k">&gt;</i>Apache-2.0<i class="t-k">&lt;/license</i><i class="t-k">&gt;</i>
+
+  <i class="t-k">&lt;buildtool_depend</i><i class="t-k">&gt;</i>ament_cmake<i class="t-k">&lt;/buildtool_depend</i><i class="t-k">&gt;</i>
+  <i class="t-k">&lt;buildtool_depend</i><i class="t-k">&gt;</i>rosidl_default_generators<i class="t-k">&lt;/buildtool_depend</i><i class="t-k">&gt;</i>
+  <i class="t-k">&lt;depend</i><i class="t-k">&gt;</i>geometry_msgs<i class="t-k">&lt;/depend</i><i class="t-k">&gt;</i>
+  <i class="t-k">&lt;exec_depend</i><i class="t-k">&gt;</i>rosidl_default_runtime<i class="t-k">&lt;/exec_depend</i><i class="t-k">&gt;</i>
+  <i class="t-k">&lt;member_of_group</i><i class="t-k">&gt;</i>rosidl_interface_packages<i class="t-k">&lt;/member_of_group</i><i class="t-k">&gt;</i>
+
+  <i class="t-k">&lt;export</i><i class="t-k">&gt;</i>
+    <i class="t-k">&lt;build_type</i><i class="t-k">&gt;</i>ament_cmake<i class="t-k">&lt;/build_type</i><i class="t-k">&gt;</i>
+  <i class="t-k">&lt;/export</i><i class="t-k">&gt;</i>
+<i class="t-k">&lt;/package</i><i class="t-k">&gt;</i>
+</code></pre></div>
+<p><strong>The node that sends.</strong> It has a timer and no loop: <code>create_timer(0.1, self.tick)</code> calls <code>tick</code> every 0.1 seconds, which is 10 times a second. In between, the node is free. There, two messages are made, filled field by field, and published. The sine only makes the values go up and down, because there is no real sensor. The header says when something was measured, and in which frame. Take the time from the clock of the node.</p>
+<div class="code"><div class="code-title">~/inspector_ws/src/inspector_control/inspector_control/inspector_reporter.py</div><pre><code><i class="t-k">import</i> math
+
+<i class="t-k">import</i> rclpy
+<i class="t-k">from</i> geometry_msgs.msg <i class="t-k">import</i> PoseStamped
+<i class="t-k">from</i> inspector_interfaces.msg <i class="t-k">import</i> FlightState
+<i class="t-k">from</i> rclpy.node <i class="t-k">import</i> Node
+
+
+<i class="t-k">class</i> InspectorReporter(Node):
+    <i class="t-k">def</i> __init__(<i class="t-b">self</i>):
+        <i class="t-b">super</i>().__init__(<i class="t-s">'inspector_reporter'</i>)
+        <i class="t-b">self</i>.place_pub = <i class="t-b">self</i>.create_publisher(PoseStamped, <i class="t-s">'/inspector/pose'</i>, <i class="t-n">10</i>)
+        <i class="t-b">self</i>.state_pub = <i class="t-b">self</i>.create_publisher(FlightState, <i class="t-s">'/inspector/flight'</i>, <i class="t-n">10</i>)
+        <i class="t-b">self</i>.create_timer(<i class="t-n">0.1</i>, <i class="t-b">self</i>.tick)
+        <i class="t-b">self</i>.n = <i class="t-n">0</i>
+
+    <i class="t-k">def</i> tick(<i class="t-b">self</i>):
+        <i class="t-b">self</i>.n += <i class="t-n">1</i>
+        wave = math.sin(<i class="t-b">self</i>.n / <i class="t-n">20</i>)  <i class="t-c"># up and down between -1 and 1</i>
+
+        place = PoseStamped()
+        place.header.stamp = <i class="t-b">self</i>.get_clock().now().to_msg()
+        place.header.frame_id = <i class="t-s">'map'</i>
+        place.pose.position.x = <i class="t-n">2.0</i> + wave
+        place.pose.position.y = <i class="t-n">1.5</i>
+        place.pose.orientation.w = <i class="t-n">1.0</i>
+
+        msg = FlightState()
+        msg.drone_id = <i class="t-s">'swift_2'</i>
+        msg.position.x = <i class="t-n">22.0</i> + <i class="t-n">15.0</i> * wave
+        msg.position.y = <i class="t-n">6.0</i>
+        msg.position.z = <i class="t-n">12.0</i>
+        msg.battery_percent = <i class="t-n">80.0</i>
+
+        <i class="t-b">self</i>.place_pub.publish(place)
+        <i class="t-b">self</i>.state_pub.publish(msg)
+        <i class="t-b">self</i>.get_logger().info(
+            <i class="t-s">f'position ({place.pose.position.x:.2f}, {place.pose.position.y:.2f}), '</i>
+            <i class="t-s">f'{msg.drone_id}: position ({msg.position.x:.2f}, {msg.position.y:.2f}, {msg.position.z:.2f}), battery {msg.battery_percent:.1f} %'</i>
+        )
+
+
+<i class="t-k">def</i> main():
+    rclpy.init()
+    rclpy.spin(InspectorReporter())
+
+
+<i class="t-k">if</i> __name__ == <i class="t-s">'__main__'</i>:
+    main()
+</code></pre></div>
+<p><strong>Tell ROS about the program.</strong> In every line: the name for <code>ros2 run</code>, the package and the file, and the function that starts it. If the line is missing, you read "No executable found".</p>
+<p>Add below <code>'console_scripts': [</code>:</p><div class="code"><div class="code-title">~/inspector_ws/src/inspector_control/setup.py</div><pre><code>            <i class="t-s">'inspector_reporter = inspector_control.inspector_reporter:main'</i>,
+</code></pre></div>
+<p><strong>Build.</strong> Always in the top folder of the workspace, never in <code>src</code>. Afterwards, this terminal has to learn what is new: <code>source install/setup.bash</code>.</p>
+<div class="code"><div class="code-title">Terminal 1</div><pre><code><i class="t-k">cd</i> ~/inspector_ws
+<i class="t-k">colcon</i> build
+<i class="t-k">source</i> install/setup.bash</code></pre></div>
+<p><strong>Start the program.</strong> After <code>ros2 run</code> comes first the package and then the program. Every new terminal has to learn the workspace once.</p>
+<div class="code"><div class="code-title">Terminal 1</div><pre><code><i class="t-k">ros2</i> run inspector_control inspector_reporter</code></pre></div>
+<div class="code"><div class="code-title">Terminal 2</div><pre><code><i class="t-k">source</i> ~/inspector_ws/install/setup.bash</code></pre></div>
+<p><strong>Does ROS know the type?</strong> If this prints the fields, the package with the type is finished, and you can forget about it.</p>
+<div class="code"><div class="code-title">Terminal 2</div><pre><code><i class="t-k">ros2</i> interface show inspector_interfaces/msg/FlightState</code></pre></div>
+<p><strong>Look at what is really there.</strong> You see all topics with their types, a real message, and how often the messages come.</p>
+<div class="code"><div class="code-title">Terminal 2</div><pre><code><i class="t-k">ros2</i> topic list <span class="nb">-t</span>
+<i class="t-k">ros2</i> topic echo <span class="nb">--once</span> /inspector/flight
+timeout 5 <i class="t-k">ros2</i> topic hz /inspector/pose</code></pre></div><h2>Questions about it</h2><div class="prose"><p><strong>Can one node have several publishers?</strong> As many as you like, and subscriptions, services and timers, too. One node is one job, not one topic.</p><p><strong>Why is <code>PoseStamped</code> not enough for everything?</strong> Use a standard type whenever one fits, because all tools know it. Only what no standard type has needs a type of your own.</p><p><strong>Why <code>self.create_timer</code> and not a loop with <code>sleep</code>?</strong> While a program sleeps, it cannot answer anybody. A timer leaves the node free between two calls.</p><p><strong>Who receives these messages?</strong> At the moment nobody, apart from your <code>ros2 topic echo</code>. A publisher does not care.</p><p><strong>How do you prove the rate?</strong> <code>ros2 topic hz</code> measures it. It should be close to 10.</p></div><section class="learn-end"><h2>The other programs</h2><h3>Whole systems</h3><ul class="learn-list"><li><a href="/programs/subscriber-with-parameter">Listen, decide, tell</a> The sensor is there already. Write the node that judges every message, with a limit that can be changed.</li><li><a href="/programs/find-the-mistakes">Repair a program</a> Somebody has written a node, or a server and its client, and it does not work. Read the errors, and find three mistakes.</li><li><a href="/programs/inspect-a-running-system">Look into a running system</a> Nothing to write. Find out with commands who sends what, how often, and what is wrong.</li><li><a href="/programs/three-nodes-custom-message">Three nodes and a message of your own</a> A sensor, a guard and a logger: a small system, complete, from an empty folder.</li><li><a href="/programs/emergency-stop">Three nodes and an emergency stop</a> Standard messages for a sensor, the speed and the position, and a flag that stops the robot.</li><li><a href="/programs/custom-service">A service with a type of your own</a> One program answers, the other one asks. You define the question and the answer.</li><li><a href="/programs/custom-action">A long job that reports its progress</a> An action with a type of your own: a goal, news on the way, a result, and a way to cancel.</li><li><a href="/programs/safety-system">The complete safety system</a> Harder than an exam: a stop that stays, a reset, a sensor that falls silent, QoS, and one launch file for everything.</li></ul><h3>Single programs</h3><ul class="learn-list"><li><a href="/programs/commands">Commands only</a> A second turtle, a blue background and a recording, without writing a program.</li><li><a href="/programs/talker">Talker and listener</a> A publisher and a subscriber in a package of your own. The most common question of all.</li><li><a href="/programs/circle">Drive the turtle in a circle</a> A node that sends movement commands and has a parameter.</li><li><a href="/programs/adder">Service and client</a> One program adds two numbers, the other one asks it.</li><li><a href="/programs/launch">One command starts everything</a> A launch file with namespaces and remappings: one turtle copies the other.</li><li><a href="/programs/square">Drive a square</a> Four sides, four corners, and stop in the right place.</li><li><a href="/programs/base">A robot base as a URDF</a> A box with two wheels: links, joints and axes.</li><li><a href="/programs/interface">A service type of your own</a> Define a type, build it, and write the node that answers.</li><li><a href="/programs/fibonacci">An action server</a> A long job with a goal, news on the way, and a result.</li></ul></section></article></div></div></div>
+</main>
+<footer class="foot" id="foot"><div class="wrap"><p><strong>NodeToRobot</strong> Node to robot: from your first node to a working robot. Built by <a href="/about#who">Sai Sumedh P</a>.</p><nav aria-label="Footer"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a> <a href="/progress">Your progress</a> <a href="/lab-exam">Lab exam</a> <a href="/teachers">For teachers</a> <a data-source="" hidden rel="noopener">Source code</a> <a href="/about">About this site</a> <a href="/film">The film</a> <a href="https://www.youtube.com/@NodeToRobot" rel="noopener">YouTube</a> <a href="https://www.linkedin.com/company/nodetorobot" rel="noopener">LinkedIn</a> <a href="/privacy">Privacy</a> <a href="/about" data-feedback="">Report a problem</a></nav><p class="foot-read"><b>To read</b><a href="/guides/ros2-roadmap">ROS 2 roadmap</a> <a href="/guides/ros2-without-ubuntu">ROS 2 without Ubuntu</a> <a href="/programs">Example programs</a> <a href="/errors">Error messages</a> <a href="/guides/cmd-vel-robot-does-not-move">The robot does not move</a> <a href="/guides/humble-jazzy-or-lyrical">Humble, Jazzy or Lyrical?</a> <a href="/guides/ros2-interview-questions">Interview questions</a> <a href="/guides/ros2-course-plan">Course plan</a></p><p class="fine">ROS is a trademark of Open Source Robotics Foundation, Inc. NodeToRobot is independent and is not endorsed by it. The terminal runs a simulation of ROS&#160;2 written for the browser. Free to use, not free to copy: <a href="/about#copy">what you may do with it</a>.</p></div></footer>
+<noscript><p style="padding:24px">NodeToRobot needs JavaScript for its terminal and simulator. The <a href="/learn">written explanations</a> work without it.</p></noscript>
+<script src="/js/early.js"></script>
+<script type="module" src="/js/app-K2OCANR3.js"></script>
+</body>
+</html>

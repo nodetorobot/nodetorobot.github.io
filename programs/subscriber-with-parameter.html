@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ROS 2 node that subscribes, checks a limit and publishes · NodeToRobot</title>
+<meta name="description" content="A complete rclpy node: it subscribes to a topic, compares every message with a parameter that can be changed at runtime, and publishes the result.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.supabase.co https://api.github.com https://raw.githubusercontent.com https://media.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#ffc21a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NodeToRobot">
+<meta property="og:title" content="ROS 2 node that subscribes, checks a limit and publishes">
+<meta property="og:description" content="A complete rclpy node: it subscribes to a topic, compares every message with a parameter that can be changed at runtime, and publishes the result.">
+<meta property="og:image" content="https://nodetorobot.github.io/og.jpg">
+<meta property="og:url" content="https://nodetorobot.github.io/programs/subscriber-with-parameter">
+<link rel="canonical" href="https://nodetorobot.github.io/programs/subscriber-with-parameter">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-g4eQTu7d.css">
+<link rel="preload" href="/fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/m-plus-1-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"ROS 2 node that subscribes, checks a limit and publishes","author":{"@type":"Person","@id":"https://nodetorobot.github.io/about#who","name":"Sai Sumedh P","jobTitle":"Robotics and automation engineering student","url":"https://github.com/sai-sumedh-p","sameAs":["https://github.com/sai-sumedh-p","https://www.linkedin.com/in/sai-sumedh-pedarla/","https://sai-sumedh-p.github.io/portfolio_website/"]},"publisher":{"@type":"Person","@id":"https://nodetorobot.github.io/about#who","name":"Sai Sumedh P","jobTitle":"Robotics and automation engineering student","url":"https://github.com/sai-sumedh-p","sameAs":["https://github.com/sai-sumedh-p","https://www.linkedin.com/in/sai-sumedh-pedarla/","https://sai-sumedh-p.github.io/portfolio_website/"]},"description":"A complete rclpy node: it subscribes to a topic, compares every message with a parameter that can be changed at runtime, and publishes the result.","url":"https://nodetorobot.github.io/programs/subscriber-with-parameter","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","@id":"https://nodetorobot.github.io/#site","name":"NodeToRobot","url":"https://nodetorobot.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NodeToRobot","item":"https://nodetorobot.github.io/"},{"@type":"ListItem","position":2,"name":"Example programs","item":"https://nodetorobot.github.io/programs"},{"@type":"ListItem","position":3,"name":"ROS 2 node that subscribes, checks a limit and publishes","item":"https://nodetorobot.github.io/programs/subscriber-with-parameter"}]}]}</script>
+<meta content="Sai Sumedh P" name="author"><link rel="modulepreload" href="/js/parts/chunk-P7V66I2T.js">
+<link rel="modulepreload" href="/js/parts/chunk-JJ42V7RL.js">
+<link rel="modulepreload" href="/js/parts/chunk-Q5ZNC7H5.js">
+<link rel="modulepreload" href="/js/parts/chunk-RPPVM5CG.js">
+<link rel="modulepreload" href="/js/parts/chunk-OLQBP5W6.js">
+<link rel="modulepreload" href="/js/parts/chunk-6O4BTS4K.js">
+<link rel="modulepreload" href="/js/parts/chunk-SLUIXWCC.js">
+<link rel="modulepreload" href="/js/parts/chunk-2SA5ZUSS.js">
+<link rel="modulepreload" href="/js/parts/chunk-PEB6ZA2G.js">
+<link rel="modulepreload" href="/js/parts/chunk-BODCYOTN.js">
+<link rel="modulepreload" href="/js/parts/chunk-I4U4BNMZ.js">
+<link rel="modulepreload" href="/js/parts/chunk-OR64YBTE.js">
+<link rel="modulepreload" href="/js/parts/chunk-PFR67E7G.js">
+</head>
+<body data-plain="" class="at-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <a class="logo" href="/" aria-label="NodeToRobot, home"><svg viewBox="0 0 40 34" width="36" height="31" aria-hidden="true"><path d="M8 26L17 17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" /><circle cx="7" cy="27" r="5.4" fill="currentColor" /><path d="M26.5 6.5V2.6" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><rect x="14.5" y="6.5" width="24" height="18" rx="6.5" fill="currentColor" /><circle cx="22" cy="15.5" r="2.7" class="logo-hole" /><circle cx="31" cy="15.5" r="2.7" class="logo-hole" /></svg><span>NodeToRobot</span></a>
+  <nav aria-label="Main"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a></nav>
+  <div class="top-end"><button class="top-find" id="find-btn" type="button" aria-label="Search the site" title="Search (press /)"></button> <button class="top-acc" type="button" data-account="" hidden>Sign in</button> <a class="chip" href="/progress" id="top-progress" hidden></a> <a class="btn small" href="/start" id="top-cta">Start here</a> <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button></div>
+</header>
+<div id="menu" hidden><nav aria-label="Menu"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a> <a href="/progress">Your progress</a> <button type="button" data-account="" hidden>Sign in</button> <a href="/lab-exam">Lab exam</a> <a href="/about">About this site</a></nav></div>
+<main id="main" tabindex="-1">
+
+<div id="view"><div class="page"><div class="wrap learn"><article><p class="con-where"><a href="/programs">All example programs</a></p><h1>Listen, decide, tell</h1><p class="lede">The sensor is there already. Write the node that judges every message, with a limit that can be changed.</p><div class="ticket report prose"><p>A cart brings meals through the corridors of a hospital. Six distance sensors look in all directions. If something is too close, the cart has to wait.</p><p>The sensor is there already. In the workspace <code>~/ros2_ws</code>, the package <code>cart_sim</code> has the program <code>distance_sensor</code>. It publishes the six distances and whether the cart is loaded on <code>/cart/distances</code>, with the type <code>cart_interfaces/msg/Surroundings</code>.</p><p>Write the package <code>cart_control</code> with one node, <code>distance_guard</code>. It calculates the smallest of the distances. It compares the result with its parameter <code>min_distance</code>, which is <code>0.4</code> at the start. For every message, it publishes a <code>std_msgs/msg/String</code> on <code>/cart/way</code>. The text begins with <code>FREE</code>, or with <code>WAIT</code> if the result is below the limit.</p></div><p><a class="btn big" href="/exercises/decide#7">Write it yourself in the browser</a> <span class="fine">Nothing to install. The page checks your work, and tells you what is missing. About 25 minutes. There are 999 questions of this kind.</span></p><h2>The solution, step by step</h2><p><strong>Start what is already there.</strong> Look at it before you write anything: the names and the type have to fit exactly.</p>
+<div class="code"><div class="code-title">Terminal 1</div><pre><code><i class="t-k">ros2</i> run cart_sim distance_sensor</code></pre></div>
+<p><strong>Look at what is really there.</strong> You see a real message.</p>
+<div class="code"><div class="code-title">Terminal 2</div><pre><code><i class="t-k">ros2</i> topic echo <span class="nb">--once</span> /cart/distances</code></pre></div>
+<p><strong>A new package,</strong> in the folder <code>src</code> of the workspace. After <code><span class="nb">--dependencies</span></code> comes every package that the programs import. It is written into <code>package.xml</code> for you.</p>
+<div class="code"><div class="code-title">Terminal 2</div><pre><code><i class="t-k">cd</i> ~/ros2_ws/src
+<i class="t-k">ros2</i> pkg create cart_control <span class="nb">--build-type</span> ament_python <span class="nb">--dependencies</span> rclpy std_msgs cart_interfaces</code></pre></div>
+<p><strong>The node that decides.</strong> It needs no timer: ROS calls <code>on_message</code> whenever a message arrives. The limit is a parameter, and <code>on_message</code> reads it each time. If it were read once in <code>__init__</code>, <code>ros2 param set</code> would change nothing. It publishes the result, and also writes it to the terminal.</p>
+<div class="code"><div class="code-title">~/ros2_ws/src/cart_control/cart_control/distance_guard.py</div><pre><code><i class="t-k">import</i> rclpy
+<i class="t-k">from</i> cart_interfaces.msg <i class="t-k">import</i> Surroundings
+<i class="t-k">from</i> rclpy.node <i class="t-k">import</i> Node
+<i class="t-k">from</i> std_msgs.msg <i class="t-k">import</i> String
+
+
+<i class="t-k">class</i> DistanceGuard(Node):
+    <i class="t-k">def</i> __init__(<i class="t-b">self</i>):
+        <i class="t-b">super</i>().__init__(<i class="t-s">'distance_guard'</i>)
+        <i class="t-b">self</i>.declare_parameter(<i class="t-s">'min_distance'</i>, <i class="t-n">0.4</i>)
+        <i class="t-b">self</i>.create_subscription(Surroundings, <i class="t-s">'/cart/distances'</i>, <i class="t-b">self</i>.on_message, <i class="t-n">10</i>)
+        <i class="t-b">self</i>.pub = <i class="t-b">self</i>.create_publisher(String, <i class="t-s">'/cart/way'</i>, <i class="t-n">10</i>)
+
+    <i class="t-k">def</i> on_message(<i class="t-b">self</i>, msg):
+        limit = <i class="t-b">self</i>.get_parameter(<i class="t-s">'min_distance'</i>).value
+        closest = <i class="t-b">min</i>(msg.distances)
+        status = String()
+        <i class="t-k">if</i> closest &lt; limit:
+            status.data = <i class="t-s">f'WAIT: {closest:.2f} m, the limit is {limit}'</i>
+        <i class="t-k">else</i>:
+            status.data = <i class="t-s">f'FREE: {closest:.2f} m'</i>
+        <i class="t-b">self</i>.pub.publish(status)
+        <i class="t-b">self</i>.get_logger().info(status.data)
+
+
+<i class="t-k">def</i> main():
+    rclpy.init()
+    rclpy.spin(DistanceGuard())
+
+
+<i class="t-k">if</i> __name__ == <i class="t-s">'__main__'</i>:
+    main()
+</code></pre></div>
+<p><strong>Tell ROS about the program.</strong> In every line: the name for <code>ros2 run</code>, the package and the file, and the function that starts it. If the line is missing, you read "No executable found".</p>
+<p>Add below <code>'console_scripts': [</code>:</p><div class="code"><div class="code-title">~/ros2_ws/src/cart_control/setup.py</div><pre><code>            <i class="t-s">'distance_guard = cart_control.distance_guard:main'</i>,
+</code></pre></div>
+<p><strong>Build.</strong> Always in the top folder of the workspace, never in <code>src</code>. Afterwards, this terminal has to learn what is new: <code>source install/setup.bash</code>.</p>
+<div class="code"><div class="code-title">Terminal 2</div><pre><code><i class="t-k">cd</i> ~/ros2_ws
+<i class="t-k">colcon</i> build
+<i class="t-k">source</i> install/setup.bash</code></pre></div>
+<p><strong>Start the program.</strong> After <code>ros2 run</code> comes first the package and then the program.</p>
+<div class="code"><div class="code-title">Terminal 2</div><pre><code><i class="t-k">ros2</i> run cart_control distance_guard</code></pre></div>
+<p><strong>Test the decision by hand.</strong> One value has to raise the alarm, and the other must not. Fields that you leave out are zero.</p>
+<div class="code"><div class="code-title">Terminal 3</div><pre><code><i class="t-k">ros2</i> topic pub <span class="nb">--once</span> /cart/distances cart_interfaces/msg/Surroundings <i class="t-s">"{cart_id: 'by_hand', distances: [1.2, 0.2, 1.4, 1.0, 1.0, 1.0]}"</i>
+<i class="t-k">ros2</i> topic pub <span class="nb">--once</span> /cart/distances cart_interfaces/msg/Surroundings <i class="t-s">"{cart_id: 'by_hand', distances: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0]}"</i></code></pre></div>
+<p><strong>Change the limit while it runs.</strong> You do not have to start anything again: the next message is already judged with the new value.</p>
+<div class="code"><div class="code-title">Terminal 3</div><pre><code><i class="t-k">ros2</i> param set /distance_guard min_distance 0.6</code></pre></div><h2>Questions about it</h2><div class="prose"><p><strong>Why does the guard have no timer?</strong> It has something to do only when a message arrives. The callback is called for each one.</p><p><strong>How did you find out the fields without reading the program?</strong> <code>ros2 topic type</code> names the type, <code>ros2 interface show</code> shows its fields, and <code>ros2 topic echo</code> shows real values.</p><p><strong>Where would the limit come from on a real robot?</strong> From a YAML file with parameters that a launch file loads. Nobody has to change the program for another robot.</p><p><strong>What happens to messages while your callback is still busy?</strong> They wait in a queue. Its length is the last number of <code>create_subscription</code>, here 10. If it is full, the oldest one is thrown away.</p></div><section class="learn-end"><h2>The other programs</h2><h3>Whole systems</h3><ul class="learn-list"><li><a href="/programs/custom-message-publisher">One node, two topics</a> One program sends a standard message and a message of your own, again and again.</li><li><a href="/programs/find-the-mistakes">Repair a program</a> Somebody has written a node, or a server and its client, and it does not work. Read the errors, and find three mistakes.</li><li><a href="/programs/inspect-a-running-system">Look into a running system</a> Nothing to write. Find out with commands who sends what, how often, and what is wrong.</li><li><a href="/programs/three-nodes-custom-message">Three nodes and a message of your own</a> A sensor, a guard and a logger: a small system, complete, from an empty folder.</li><li><a href="/programs/emergency-stop">Three nodes and an emergency stop</a> Standard messages for a sensor, the speed and the position, and a flag that stops the robot.</li><li><a href="/programs/custom-service">A service with a type of your own</a> One program answers, the other one asks. You define the question and the answer.</li><li><a href="/programs/custom-action">A long job that reports its progress</a> An action with a type of your own: a goal, news on the way, a result, and a way to cancel.</li><li><a href="/programs/safety-system">The complete safety system</a> Harder than an exam: a stop that stays, a reset, a sensor that falls silent, QoS, and one launch file for everything.</li></ul><h3>Single programs</h3><ul class="learn-list"><li><a href="/programs/commands">Commands only</a> A second turtle, a blue background and a recording, without writing a program.</li><li><a href="/programs/talker">Talker and listener</a> A publisher and a subscriber in a package of your own. The most common question of all.</li><li><a href="/programs/circle">Drive the turtle in a circle</a> A node that sends movement commands and has a parameter.</li><li><a href="/programs/adder">Service and client</a> One program adds two numbers, the other one asks it.</li><li><a href="/programs/launch">One command starts everything</a> A launch file with namespaces and remappings: one turtle copies the other.</li><li><a href="/programs/square">Drive a square</a> Four sides, four corners, and stop in the right place.</li><li><a href="/programs/base">A robot base as a URDF</a> A box with two wheels: links, joints and axes.</li><li><a href="/programs/interface">A service type of your own</a> Define a type, build it, and write the node that answers.</li><li><a href="/programs/fibonacci">An action server</a> A long job with a goal, news on the way, and a result.</li></ul></section></article></div></div></div>
+</main>
+<footer class="foot" id="foot"><div class="wrap"><p><strong>NodeToRobot</strong> Node to robot: from your first node to a working robot. Built by <a href="/about#who">Sai Sumedh P</a>.</p><nav aria-label="Footer"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a> <a href="/progress">Your progress</a> <a href="/lab-exam">Lab exam</a> <a href="/teachers">For teachers</a> <a data-source="" hidden rel="noopener">Source code</a> <a href="/about">About this site</a> <a href="/film">The film</a> <a href="https://www.youtube.com/@NodeToRobot" rel="noopener">YouTube</a> <a href="https://www.linkedin.com/company/nodetorobot" rel="noopener">LinkedIn</a> <a href="/privacy">Privacy</a> <a href="/about" data-feedback="">Report a problem</a></nav><p class="foot-read"><b>To read</b><a href="/guides/ros2-roadmap">ROS 2 roadmap</a> <a href="/guides/ros2-without-ubuntu">ROS 2 without Ubuntu</a> <a href="/programs">Example programs</a> <a href="/errors">Error messages</a> <a href="/guides/cmd-vel-robot-does-not-move">The robot does not move</a> <a href="/guides/humble-jazzy-or-lyrical">Humble, Jazzy or Lyrical?</a> <a href="/guides/ros2-interview-questions">Interview questions</a> <a href="/guides/ros2-course-plan">Course plan</a></p><p class="fine">ROS is a trademark of Open Source Robotics Foundation, Inc. NodeToRobot is independent and is not endorsed by it. The terminal runs a simulation of ROS&#160;2 written for the browser. Free to use, not free to copy: <a href="/about#copy">what you may do with it</a>.</p></div></footer>
+<noscript><p style="padding:24px">NodeToRobot needs JavaScript for its terminal and simulator. The <a href="/learn">written explanations</a> work without it.</p></noscript>
+<script src="/js/early.js"></script>
+<script type="module" src="/js/app-K2OCANR3.js"></script>
+</body>
+</html>

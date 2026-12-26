@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ROS 2 action server in Python: Fibonacci, complete and explained · NodeToRobot</title>
+<meta name="description" content="An action server with rclpy: goal, feedback and result, how to send a goal from the terminal, and why it needs a second thread for cancel.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.supabase.co https://api.github.com https://raw.githubusercontent.com https://media.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#ffc21a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NodeToRobot">
+<meta property="og:title" content="ROS 2 action server in Python: Fibonacci, complete and explained">
+<meta property="og:description" content="An action server with rclpy: goal, feedback and result, how to send a goal from the terminal, and why it needs a second thread for cancel.">
+<meta property="og:image" content="https://nodetorobot.github.io/og.jpg">
+<meta property="og:url" content="https://nodetorobot.github.io/programs/fibonacci">
+<link rel="canonical" href="https://nodetorobot.github.io/programs/fibonacci">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-g4eQTu7d.css">
+<link rel="preload" href="/fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/m-plus-1-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"ROS 2 action server in Python: Fibonacci, complete and explained","author":{"@type":"Person","@id":"https://nodetorobot.github.io/about#who","name":"Sai Sumedh P","jobTitle":"Robotics and automation engineering student","url":"https://github.com/sai-sumedh-p","sameAs":["https://github.com/sai-sumedh-p","https://www.linkedin.com/in/sai-sumedh-pedarla/","https://sai-sumedh-p.github.io/portfolio_website/"]},"publisher":{"@type":"Person","@id":"https://nodetorobot.github.io/about#who","name":"Sai Sumedh P","jobTitle":"Robotics and automation engineering student","url":"https://github.com/sai-sumedh-p","sameAs":["https://github.com/sai-sumedh-p","https://www.linkedin.com/in/sai-sumedh-pedarla/","https://sai-sumedh-p.github.io/portfolio_website/"]},"description":"An action server with rclpy: goal, feedback and result, how to send a goal from the terminal, and why it needs a second thread for cancel.","url":"https://nodetorobot.github.io/programs/fibonacci","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","@id":"https://nodetorobot.github.io/#site","name":"NodeToRobot","url":"https://nodetorobot.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NodeToRobot","item":"https://nodetorobot.github.io/"},{"@type":"ListItem","position":2,"name":"Example programs","item":"https://nodetorobot.github.io/programs"},{"@type":"ListItem","position":3,"name":"ROS 2 action server in Python: Fibonacci, complete and explained","item":"https://nodetorobot.github.io/programs/fibonacci"}]}]}</script>
+<meta content="Sai Sumedh P" name="author"><link rel="modulepreload" href="/js/parts/chunk-P7V66I2T.js">
+<link rel="modulepreload" href="/js/parts/chunk-JJ42V7RL.js">
+<link rel="modulepreload" href="/js/parts/chunk-Q5ZNC7H5.js">
+<link rel="modulepreload" href="/js/parts/chunk-RPPVM5CG.js">
+<link rel="modulepreload" href="/js/parts/chunk-OLQBP5W6.js">
+<link rel="modulepreload" href="/js/parts/chunk-6O4BTS4K.js">
+<link rel="modulepreload" href="/js/parts/chunk-SLUIXWCC.js">
+<link rel="modulepreload" href="/js/parts/chunk-2SA5ZUSS.js">
+<link rel="modulepreload" href="/js/parts/chunk-PEB6ZA2G.js">
+<link rel="modulepreload" href="/js/parts/chunk-BODCYOTN.js">
+<link rel="modulepreload" href="/js/parts/chunk-I4U4BNMZ.js">
+<link rel="modulepreload" href="/js/parts/chunk-OR64YBTE.js">
+<link rel="modulepreload" href="/js/parts/chunk-PFR67E7G.js">
+</head>
+<body data-plain="" class="at-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <a class="logo" href="/" aria-label="NodeToRobot, home"><svg viewBox="0 0 40 34" width="36" height="31" aria-hidden="true"><path d="M8 26L17 17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" /><circle cx="7" cy="27" r="5.4" fill="currentColor" /><path d="M26.5 6.5V2.6" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><rect x="14.5" y="6.5" width="24" height="18" rx="6.5" fill="currentColor" /><circle cx="22" cy="15.5" r="2.7" class="logo-hole" /><circle cx="31" cy="15.5" r="2.7" class="logo-hole" /></svg><span>NodeToRobot</span></a>
+  <nav aria-label="Main"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a></nav>
+  <div class="top-end"><button class="top-find" id="find-btn" type="button" aria-label="Search the site" title="Search (press /)"></button> <button class="top-acc" type="button" data-account="" hidden>Sign in</button> <a class="chip" href="/progress" id="top-progress" hidden></a> <a class="btn small" href="/start" id="top-cta">Start here</a> <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button></div>
+</header>
+<div id="menu" hidden><nav aria-label="Menu"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a> <a href="/progress">Your progress</a> <button type="button" data-account="" hidden>Sign in</button> <a href="/lab-exam">Lab exam</a> <a href="/about">About this site</a></nav></div>
+<main id="main" tabindex="-1">
+
+<div id="view"><div class="page"><div class="wrap learn"><article><p class="con-where"><a href="/programs">All example programs</a></p><h1>An action server</h1><div class="ticket report prose"><p>Write a ROS 2 package called <code>lab7</code> in Python with an action server.</p><ul><li>The node <code>fibonacci_server</code> offers the action <code>/fibonacci</code>. Its type is <code>example_interfaces/action/Fibonacci</code>.</li><li>The goal has the field <code>order</code>. For the order 6, the result is <code>0, 1, 1, 2, 3, 5, 8</code>: every number is the sum of the two before it.</li><li>After every new number, the server sends the numbers so far as feedback, and waits half a second.</li></ul><p>Show it with <code>ros2 action send_goal</code>, with the feedback visible.</p></div><p><a class="btn big" href="/lab-exam/fibonacci">Write it yourself in the browser</a> <span class="fine">Nothing to install. The page checks your work, and tells you what is missing. About 35 minutes.</span></p><h2>The solution, step by step</h2><div class="code"><div class="code-title">Terminal 1</div><pre><code><i class="t-k">cd</i> ~/ros2_ws/src
+<i class="t-k">ros2</i> pkg create lab7 <span class="nb">--build-type</span> ament_python <span class="nb">--dependencies</span> rclpy example_interfaces</code></pre></div>
+<div class="code"><div class="code-title">~/ros2_ws/src/lab7/lab7/fibonacci_server.py</div><pre><code><i class="t-k">import</i> time
+
+<i class="t-k">import</i> rclpy
+<i class="t-k">from</i> example_interfaces.action <i class="t-k">import</i> Fibonacci
+<i class="t-k">from</i> rclpy.action <i class="t-k">import</i> ActionServer
+<i class="t-k">from</i> rclpy.node <i class="t-k">import</i> Node
+
+
+<i class="t-k">class</i> FibonacciServer(Node):
+    <i class="t-k">def</i> __init__(<i class="t-b">self</i>):
+        <i class="t-b">super</i>().__init__(<i class="t-s">'fibonacci_server'</i>)
+        <i class="t-b">self</i>.server = ActionServer(<i class="t-b">self</i>, Fibonacci, <i class="t-s">'fibonacci'</i>, <i class="t-b">self</i>.work)
+
+    <i class="t-k">def</i> work(<i class="t-b">self</i>, goal):
+        numbers = [<i class="t-n">0</i>, <i class="t-n">1</i>]
+        <i class="t-k">while</i> <i class="t-b">len</i>(numbers) &lt;= goal.request.order:
+            numbers.append(numbers[-<i class="t-n">1</i>] + numbers[-<i class="t-n">2</i>])
+            goal.publish_feedback(Fibonacci.Feedback(sequence=numbers))
+            time.sleep(<i class="t-n">0.5</i>)
+        goal.succeed()
+        <i class="t-k">return</i> Fibonacci.Result(sequence=numbers)
+
+
+<i class="t-k">def</i> main():
+    rclpy.init()
+    rclpy.spin(FibonacciServer())
+
+
+<i class="t-k">if</i> __name__ == <i class="t-s">'__main__'</i>:
+    main()
+</code></pre></div>
+<p>Add below <code>'console_scripts': [</code>:</p><div class="code"><div class="code-title">~/ros2_ws/src/lab7/setup.py</div><pre><code>            <i class="t-s">'fibonacci_server = lab7.fibonacci_server:main'</i>,
+</code></pre></div>
+<div class="code"><div class="code-title">Terminal 1</div><pre><code><i class="t-k">cd</i> ~/ros2_ws
+<i class="t-k">colcon</i> build
+<i class="t-k">source</i> install/setup.bash
+<i class="t-k">ros2</i> run lab7 fibonacci_server</code></pre></div>
+<div class="code"><div class="code-title">Terminal 2</div><pre><code><i class="t-k">ros2</i> action send_goal /fibonacci example_interfaces/action/Fibonacci <i class="t-s">"{order: 6}"</i> <span class="nb">--feedback</span></code></pre></div><h2>Questions about it</h2><div class="prose"><p><strong>Which three parts does an action have?</strong> The goal at the start, feedback on the way, and one result at the end. The goal can also be cancelled.</p><p><strong>Why not a service?</strong> A service gives no sign of life until it is finished, and it cannot be cancelled. Actions are for work that takes longer than a moment.</p><p><strong>What is the problem with time.sleep() here?</strong> While the only thread sleeps, the node hears nothing, not even "cancel". A server that can be cancelled needs a second thread: a <code>MultiThreadedExecutor</code>.</p><p><strong>Where are actions used on real robots?</strong> For driving to a goal with Nav2, for moving an arm with MoveIt, and for charging or docking.</p></div><section class="learn-end"><h2>The other programs</h2><h3>Whole systems</h3><ul class="learn-list"><li><a href="/programs/custom-message-publisher">One node, two topics</a> One program sends a standard message and a message of your own, again and again.</li><li><a href="/programs/subscriber-with-parameter">Listen, decide, tell</a> The sensor is there already. Write the node that judges every message, with a limit that can be changed.</li><li><a href="/programs/find-the-mistakes">Repair a program</a> Somebody has written a node, or a server and its client, and it does not work. Read the errors, and find three mistakes.</li><li><a href="/programs/inspect-a-running-system">Look into a running system</a> Nothing to write. Find out with commands who sends what, how often, and what is wrong.</li><li><a href="/programs/three-nodes-custom-message">Three nodes and a message of your own</a> A sensor, a guard and a logger: a small system, complete, from an empty folder.</li><li><a href="/programs/emergency-stop">Three nodes and an emergency stop</a> Standard messages for a sensor, the speed and the position, and a flag that stops the robot.</li><li><a href="/programs/custom-service">A service with a type of your own</a> One program answers, the other one asks. You define the question and the answer.</li><li><a href="/programs/custom-action">A long job that reports its progress</a> An action with a type of your own: a goal, news on the way, a result, and a way to cancel.</li><li><a href="/programs/safety-system">The complete safety system</a> Harder than an exam: a stop that stays, a reset, a sensor that falls silent, QoS, and one launch file for everything.</li></ul><h3>Single programs</h3><ul class="learn-list"><li><a href="/programs/commands">Commands only</a> A second turtle, a blue background and a recording, without writing a program.</li><li><a href="/programs/talker">Talker and listener</a> A publisher and a subscriber in a package of your own. The most common question of all.</li><li><a href="/programs/circle">Drive the turtle in a circle</a> A node that sends movement commands and has a parameter.</li><li><a href="/programs/adder">Service and client</a> One program adds two numbers, the other one asks it.</li><li><a href="/programs/launch">One command starts everything</a> A launch file with namespaces and remappings: one turtle copies the other.</li><li><a href="/programs/square">Drive a square</a> Four sides, four corners, and stop in the right place.</li><li><a href="/programs/base">A robot base as a URDF</a> A box with two wheels: links, joints and axes.</li><li><a href="/programs/interface">A service type of your own</a> Define a type, build it, and write the node that answers.</li></ul></section></article></div></div></div>
+</main>
+<footer class="foot" id="foot"><div class="wrap"><p><strong>NodeToRobot</strong> Node to robot: from your first node to a working robot. Built by <a href="/about#who">Sai Sumedh P</a>.</p><nav aria-label="Footer"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a> <a href="/progress">Your progress</a> <a href="/lab-exam">Lab exam</a> <a href="/teachers">For teachers</a> <a data-source="" hidden rel="noopener">Source code</a> <a href="/about">About this site</a> <a href="/film">The film</a> <a href="https://www.youtube.com/@NodeToRobot" rel="noopener">YouTube</a> <a href="https://www.linkedin.com/company/nodetorobot" rel="noopener">LinkedIn</a> <a href="/privacy">Privacy</a> <a href="/about" data-feedback="">Report a problem</a></nav><p class="foot-read"><b>To read</b><a href="/guides/ros2-roadmap">ROS 2 roadmap</a> <a href="/guides/ros2-without-ubuntu">ROS 2 without Ubuntu</a> <a href="/programs">Example programs</a> <a href="/errors">Error messages</a> <a href="/guides/cmd-vel-robot-does-not-move">The robot does not move</a> <a href="/guides/humble-jazzy-or-lyrical">Humble, Jazzy or Lyrical?</a> <a href="/guides/ros2-interview-questions">Interview questions</a> <a href="/guides/ros2-course-plan">Course plan</a></p><p class="fine">ROS is a trademark of Open Source Robotics Foundation, Inc. NodeToRobot is independent and is not endorsed by it. The terminal runs a simulation of ROS&#160;2 written for the browser. Free to use, not free to copy: <a href="/about#copy">what you may do with it</a>.</p></div></footer>
+<noscript><p style="padding:24px">NodeToRobot needs JavaScript for its terminal and simulator. The <a href="/learn">written explanations</a> work without it.</p></noscript>
+<script src="/js/early.js"></script>
+<script type="module" src="/js/app-K2OCANR3.js"></script>
+</body>
+</html>

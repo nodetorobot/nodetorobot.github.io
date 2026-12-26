@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One robot, too many names: a broken robot to repair | ROS 2 debugging practice · NodeToRobot</title>
+<meta name="description" content="One robot, too many names Find the fault with ros2 commands, in the browser. A new variant every time.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.supabase.co https://api.github.com https://raw.githubusercontent.com https://media.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#ffc21a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NodeToRobot">
+<meta property="og:title" content="One robot, too many names: a broken robot to repair | ROS 2 debugging practice">
+<meta property="og:description" content="One robot, too many names Find the fault with ros2 commands, in the browser. A new variant every time.">
+<meta property="og:image" content="https://nodetorobot.github.io/og.jpg">
+<meta property="og:url" content="https://nodetorobot.github.io/drills/space">
+<link rel="canonical" href="https://nodetorobot.github.io/drills/space">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-g4eQTu7d.css">
+<link rel="preload" href="/fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/fonts/m-plus-1-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"One robot, too many names: a broken robot to repair | ROS 2 debugging practice","learningResourceType":"interactive exercise","teaches":"finding faults in ROS 2","timeRequired":"PT10M","author":{"@type":"Person","@id":"https://nodetorobot.github.io/about#who","name":"Sai Sumedh P","jobTitle":"Robotics and automation engineering student","url":"https://github.com/sai-sumedh-p","sameAs":["https://github.com/sai-sumedh-p","https://www.linkedin.com/in/sai-sumedh-pedarla/","https://sai-sumedh-p.github.io/portfolio_website/"]},"description":"One robot, too many names Find the fault with ros2 commands, in the browser. A new variant every time.","url":"https://nodetorobot.github.io/drills/space","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","@id":"https://nodetorobot.github.io/#site","name":"NodeToRobot","url":"https://nodetorobot.github.io/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NodeToRobot","item":"https://nodetorobot.github.io/"},{"@type":"ListItem","position":2,"name":"Fault drills","item":"https://nodetorobot.github.io/drills"},{"@type":"ListItem","position":3,"name":"One robot, too many names: a broken robot to repair | ROS 2 debugging practice","item":"https://nodetorobot.github.io/drills/space"}]}]}</script>
+<meta content="Sai Sumedh P" name="author"><link rel="modulepreload" href="/js/parts/chunk-P7V66I2T.js">
+<link rel="modulepreload" href="/js/parts/chunk-JJ42V7RL.js">
+<link rel="modulepreload" href="/js/parts/chunk-Q5ZNC7H5.js">
+<link rel="modulepreload" href="/js/parts/chunk-RPPVM5CG.js">
+<link rel="modulepreload" href="/js/parts/chunk-OLQBP5W6.js">
+<link rel="modulepreload" href="/js/parts/chunk-6O4BTS4K.js">
+<link rel="modulepreload" href="/js/parts/chunk-SLUIXWCC.js">
+<link rel="modulepreload" href="/js/parts/chunk-2SA5ZUSS.js">
+<link rel="modulepreload" href="/js/parts/chunk-PEB6ZA2G.js">
+<link rel="modulepreload" href="/js/parts/chunk-BODCYOTN.js">
+<link rel="modulepreload" href="/js/parts/chunk-I4U4BNMZ.js">
+<link rel="modulepreload" href="/js/parts/chunk-OR64YBTE.js">
+<link rel="modulepreload" href="/js/parts/chunk-PFR67E7G.js">
+<script type="application/json" id="later">["/js/parts/bench-UEP6VXT3.js","/js/parts/chunk-LODEJGED.js","/js/parts/chunk-S6V4GZUK.js","/js/parts/chunk-ULX7Y6JZ.js","/js/parts/chunk-LZYKEDW7.js","/js/parts/chunk-LHRNNBJK.js","/js/parts/chunk-VBSXPVEV.js","/js/parts/chunk-LBOZNNRJ.js","/js/parts/chunk-BRNBKS6V.js","/js/parts/chunk-PMRNKIEZ.js","/js/parts/chunk-KDGLMY5M.js","/js/parts/chunk-LJMACZOR.js","/js/parts/chunk-HWIDEAI2.js","/js/parts/chunk-NXZJUTWN.js","/js/parts/chunk-LGTB4WO6.js","/js/parts/chunk-5FM2EHXY.js","/js/parts/chunk-XXJSKS4R.js","/js/parts/chunk-VGFWKAGX.js","/js/parts/chunk-NZSSDECS.js","/js/parts/chunk-UER6A3TT.js","/js/parts/chunk-6ACY37XP.js","/js/parts/chunk-GTZEBXBT.js","/js/parts/chunk-GE262AEG.js","/js/parts/chunk-2AV7ML43.js","/js/parts/chunk-5GCHFZAS.js","/js/parts/chunk-ZRXTAZ7B.js","/js/parts/chunk-URXVHDNQ.js","/js/parts/chunk-W5XEOFHK.js","/js/parts/chunk-YDR5PGC3.js","/js/parts/chunk-SE75AEN2.js","/js/parts/chunk-6O2OCMBG.js","/js/parts/chunk-FYI4AAYK.js","/js/parts/chunk-7RRK3AHK.js","/js/parts/chunk-2QGRG2J6.js","/js/parts/chunk-NCKOFR6M.js","/js/parts/chunk-KWG4G7HU.js","/js/parts/chunk-7PI3XVCW.js","/js/parts/chunk-74FSCMNS.js","/js/parts/chunk-UJNPTKSU.js","/js/parts/chunk-6O5GELZS.js","/js/parts/chunk-3GAXPLHI.js","/js/parts/chunk-YIIJ35RS.js","/js/parts/chunk-MVP656HN.js","/js/parts/chunk-7K2WVMNW.js","/js/parts/chunk-YIRV7TK7.js","/js/parts/chunk-TU2WSU2B.js","/js/parts/chunk-WV5J6Y3S.js","/js/parts/chunk-WLKM5LCB.js","/js/parts/chunk-GPTKJA2X.js","/js/parts/chunk-SFZ3KMQR.js","/js/parts/chunk-3RJPVLQ3.js","/js/parts/chunk-ANX62VJV.js","/js/parts/chunk-GHIECRMD.js","/js/parts/terminal-L3XVC6CP.js","/js/parts/stage-C7J5JHHN.js","/js/parts/chunk-ZP6CCKU7.js","/js/parts/chunk-M4TKK4PX.js","/js/parts/chunk-KM6OIEHI.js","/vendor/three.js","/vendor/xterm/xterm.mjs","/vendor/xterm/addon-fit.mjs","/vendor/xterm/xterm.css"]</script>
+</head>
+<body class="at-bench">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <a class="logo" href="/" aria-label="NodeToRobot, home"><svg viewBox="0 0 40 34" width="36" height="31" aria-hidden="true"><path d="M8 26L17 17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" /><circle cx="7" cy="27" r="5.4" fill="currentColor" /><path d="M26.5 6.5V2.6" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><rect x="14.5" y="6.5" width="24" height="18" rx="6.5" fill="currentColor" /><circle cx="22" cy="15.5" r="2.7" class="logo-hole" /><circle cx="31" cy="15.5" r="2.7" class="logo-hole" /></svg><span>NodeToRobot</span></a>
+  <nav aria-label="Main"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a></nav>
+  <div class="top-end"><button class="top-find" id="find-btn" type="button" aria-label="Search the site" title="Search (press /)"></button> <button class="top-acc" type="button" data-account="" hidden>Sign in</button> <a class="chip" href="/progress" id="top-progress" hidden></a> <a class="btn small" href="/start" id="top-cta">Start here</a> <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button></div>
+</header>
+<div id="menu" hidden><nav aria-label="Menu"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a> <a href="/progress">Your progress</a> <button type="button" data-account="" hidden>Sign in</button> <a href="/lab-exam">Lab exam</a> <a href="/about">About this site</a></nav></div>
+<main id="main" tabindex="-1">
+
+<div data-bench="" data-ready="drill-space" id="view"><div class="page"><div class="wrap learn"><article><p class="con-where"><a href="/drills">All fault drills</a></p><h1>One robot, too many names</h1><p class="lede"></p><p>The robot is started, something is wrong with it, and nobody tells you what. The terminal starts here in a moment. It needs JavaScript.</p></article></div></div></div>
+</main>
+<footer class="foot" id="foot"><div class="wrap"><p><strong>NodeToRobot</strong> Node to robot: from your first node to a working robot. Built by <a href="/about#who">Sai Sumedh P</a>.</p><nav aria-label="Footer"><a href="/start">Start here</a> <a href="/levels">Levels</a> <a href="/learn">Concepts</a> <a href="/write">Write nodes</a> <a href="/practice">Practice</a> <a href="/tools">Tools</a> <a href="/reference">Reference</a> <a href="/progress">Your progress</a> <a href="/lab-exam">Lab exam</a> <a href="/teachers">For teachers</a> <a data-source="" hidden rel="noopener">Source code</a> <a href="/about">About this site</a> <a href="/film">The film</a> <a href="https://www.youtube.com/@NodeToRobot" rel="noopener">YouTube</a> <a href="https://www.linkedin.com/company/nodetorobot" rel="noopener">LinkedIn</a> <a href="/privacy">Privacy</a> <a href="/about" data-feedback="">Report a problem</a></nav><p class="foot-read"><b>To read</b><a href="/guides/ros2-roadmap">ROS 2 roadmap</a> <a href="/guides/ros2-without-ubuntu">ROS 2 without Ubuntu</a> <a href="/programs">Example programs</a> <a href="/errors">Error messages</a> <a href="/guides/cmd-vel-robot-does-not-move">The robot does not move</a> <a href="/guides/humble-jazzy-or-lyrical">Humble, Jazzy or Lyrical?</a> <a href="/guides/ros2-interview-questions">Interview questions</a> <a href="/guides/ros2-course-plan">Course plan</a></p><p class="fine">ROS is a trademark of Open Source Robotics Foundation, Inc. NodeToRobot is independent and is not endorsed by it. The terminal runs a simulation of ROS&#160;2 written for the browser. Free to use, not free to copy: <a href="/about#copy">what you may do with it</a>.</p></div></footer>
+<noscript><p style="padding:24px">NodeToRobot needs JavaScript for its terminal and simulator. The <a href="/learn">written explanations</a> work without it.</p></noscript>
+<script src="/js/early.js"></script>
+<script type="module" src="/js/app-K2OCANR3.js"></script>
+</body>
+</html>
