@@ -1,0 +1,1 @@
+var t=e=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(e)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");function a(e){try{let r=atob(e.replace(/-/g,"+").replace(/_/g,"/"));return JSON.parse(new TextDecoder().decode(Uint8Array.from(r,c=>c.charCodeAt(0))))}catch{return null}}export{t as a,a as b};
